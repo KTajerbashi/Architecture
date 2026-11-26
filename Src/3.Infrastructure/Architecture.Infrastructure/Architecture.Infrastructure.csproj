@@ -5,4 +5,6 @@
     <ProjectReference Include="..\..\2.Application\Architecture.Application\Architecture.Application.csproj" />
   </ItemGroup>
 
+
+
 </Project>

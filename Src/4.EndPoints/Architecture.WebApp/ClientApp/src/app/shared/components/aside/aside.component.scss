@@ -1,0 +1,22 @@
+/* Hover effect for sidebar items (optional) */
+.app-layout-sidebar ul li {
+  border-radius: 8px;
+}
+.app-layout-sidebar ul li a {
+  display: flex;
+  padding: 5px 10px;
+  margin: 2px 0;
+  cursor: pointer;
+  transition: background 0.2s;
+  color: wheat;
+  width: 100%;
+}
+.app-layout-sidebar ul li:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+.active-link {
+  border: 1px solid rgb(255 250 195 / 22%);
+  border-radius: 5px;
+  box-shadow: 0px 0px 8px 0px rgb(255 255 255 / 23%);
+  background: rgba(0, 0, 0, 0.2);
+}

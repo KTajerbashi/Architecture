@@ -1,137 +1,144 @@
-﻿//using Microsoft.AspNetCore.Authentication;
+//using Microsoft.AspNetCore.Authentication;
 //using Microsoft.AspNetCore.Identity.Data;
 //using Microsoft.AspNetCore.Mvc;
 
-//namespace Architecture.WebApi.Controllers.Identity;
+namespace Architecture.WebApi.Controllers.Identity;
+public class AuthenticationController : BaseController
+{
 
-//public class AuthenticationController : AuthController
-//{
-//    private readonly IAuthenticationService _authService;
+    [HttpGet]
+    public async Task<IActionResult> Index()
+    {
+        await Task.CompletedTask;
+        return Ok();
+    }
 
-//    public AuthenticationController(IAuthenticationService authService)
-//        => _authService = authService;
+    //    private readonly IAuthenticationService _authService;
 
-//    // ---------- ثبت‌نام و ورود ----------
+    //    public AuthenticationController(IAuthenticationService authService)
+    //        => _authService = authService;
 
-//    [HttpPost("register")]
-//    [AllowAnonymous]
-//    public async Task<IActionResult> Register([FromBody] RegisterRequest request, CancellationToken ct)
-//    {
-//        var result = await _authService.RegisterAsync(request, ct);
-//        return CreatedAtAction(nameof(Me), result);
-//    }
+    //    // ---------- ثبت‌نام و ورود ----------
 
-//    [HttpPost("login")]
-//    [AllowAnonymous]
-//    public async Task<IActionResult> Login([FromBody] LoginRequest request, CancellationToken ct)
-//    {
-//        var result = await _authService.LoginAsync(request, ct);
-//        return Ok(result); // AccessToken + RefreshToken + ExpiresAt
-//    }
+    //    [HttpPost("register")]
+    //    [AllowAnonymous]
+    //    public async Task<IActionResult> Register([FromBody] RegisterRequest request, CancellationToken ct)
+    //    {
+    //        var result = await _authService.RegisterAsync(request, ct);
+    //        return CreatedAtAction(nameof(Me), result);
+    //    }
 
-//    [HttpPost("logout")]
-//    [Authorize]
-//    public async Task<IActionResult> Logout([FromBody] LogoutRequest request, CancellationToken ct)
-//    {
-//        await _authService.LogoutAsync(User.GetUserId(), request.RefreshToken, ct);
-//        return NoContent();
-//    }
+    //    [HttpPost("login")]
+    //    [AllowAnonymous]
+    //    public async Task<IActionResult> Login([FromBody] LoginRequest request, CancellationToken ct)
+    //    {
+    //        var result = await _authService.LoginAsync(request, ct);
+    //        return Ok(result); // AccessToken + RefreshToken + ExpiresAt
+    //    }
 
-//    // ---------- توکن ----------
+    //    [HttpPost("logout")]
+    //    [Authorize]
+    //    public async Task<IActionResult> Logout([FromBody] LogoutRequest request, CancellationToken ct)
+    //    {
+    //        await _authService.LogoutAsync(User.GetUserId(), request.RefreshToken, ct);
+    //        return NoContent();
+    //    }
 
-//    [HttpPost("refresh-token")]
-//    [AllowAnonymous]
-//    public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenRequest request, CancellationToken ct)
-//        => Ok(await _authService.RefreshTokenAsync(request, ct));
+    //    // ---------- توکن ----------
 
-//    [HttpPost("revoke-token")]
-//    [Authorize]
-//    public async Task<IActionResult> RevokeToken([FromBody] RevokeTokenRequest request, CancellationToken ct)
-//    {
-//        await _authService.RevokeTokenAsync(User.GetUserId(), request.RefreshToken, ct);
-//        return NoContent();
-//    }
+    //    [HttpPost("refresh-token")]
+    //    [AllowAnonymous]
+    //    public async Task<IActionResult> RefreshToken([FromBody] RefreshTokenRequest request, CancellationToken ct)
+    //        => Ok(await _authService.RefreshTokenAsync(request, ct));
 
-//    // ---------- پروفایل کاربر جاری ----------
+    //    [HttpPost("revoke-token")]
+    //    [Authorize]
+    //    public async Task<IActionResult> RevokeToken([FromBody] RevokeTokenRequest request, CancellationToken ct)
+    //    {
+    //        await _authService.RevokeTokenAsync(User.GetUserId(), request.RefreshToken, ct);
+    //        return NoContent();
+    //    }
 
-//    [HttpGet("me")]
-//    [Authorize]
-//    public async Task<IActionResult> Me(CancellationToken ct)
-//        => Ok(await _authService.GetCurrentUserAsync(User.GetUserId(), ct));
+    //    // ---------- پروفایل کاربر جاری ----------
 
-//    // ---------- تأیید ایمیل / موبایل ----------
+    //    [HttpGet("me")]
+    //    [Authorize]
+    //    public async Task<IActionResult> Me(CancellationToken ct)
+    //        => Ok(await _authService.GetCurrentUserAsync(User.GetUserId(), ct));
 
-//    [HttpPost("confirm-email")]
-//    [AllowAnonymous]
-//    public async Task<IActionResult> ConfirmEmail([FromBody] ConfirmEmailRequest request, CancellationToken ct)
-//    {
-//        await _authService.ConfirmEmailAsync(request, ct);
-//        return NoContent();
-//    }
+    //    // ---------- تأیید ایمیل / موبایل ----------
 
-//    [HttpPost("resend-confirmation")]
-//    [AllowAnonymous]
-//    public async Task<IActionResult> ResendConfirmation([FromBody] ResendConfirmationRequest request, CancellationToken ct)
-//    {
-//        await _authService.ResendConfirmationAsync(request, ct);
-//        return Accepted();
-//    }
+    //    [HttpPost("confirm-email")]
+    //    [AllowAnonymous]
+    //    public async Task<IActionResult> ConfirmEmail([FromBody] ConfirmEmailRequest request, CancellationToken ct)
+    //    {
+    //        await _authService.ConfirmEmailAsync(request, ct);
+    //        return NoContent();
+    //    }
 
-//    // ---------- رمز عبور ----------
+    //    [HttpPost("resend-confirmation")]
+    //    [AllowAnonymous]
+    //    public async Task<IActionResult> ResendConfirmation([FromBody] ResendConfirmationRequest request, CancellationToken ct)
+    //    {
+    //        await _authService.ResendConfirmationAsync(request, ct);
+    //        return Accepted();
+    //    }
 
-//    [HttpPost("forgot-password")]
-//    [AllowAnonymous]
-//    public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request, CancellationToken ct)
-//    {
-//        await _authService.ForgotPasswordAsync(request, ct);
-//        return Accepted(); // همیشه یکسان جواب بده تا وجود/عدم وجود کاربر لو نرود
-//    }
+    //    // ---------- رمز عبور ----------
 
-//    [HttpPost("reset-password")]
-//    [AllowAnonymous]
-//    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordRequest request, CancellationToken ct)
-//    {
-//        await _authService.ResetPasswordAsync(request, ct);
-//        return NoContent();
-//    }
+    //    [HttpPost("forgot-password")]
+    //    [AllowAnonymous]
+    //    public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordRequest request, CancellationToken ct)
+    //    {
+    //        await _authService.ForgotPasswordAsync(request, ct);
+    //        return Accepted(); // همیشه یکسان جواب بده تا وجود/عدم وجود کاربر لو نرود
+    //    }
 
-//    [HttpPost("change-password")]
-//    [Authorize]
-//    public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest request, CancellationToken ct)
-//    {
-//        await _authService.ChangePasswordAsync(User.GetUserId(), request, ct);
-//        return NoContent();
-//    }
+    //    [HttpPost("reset-password")]
+    //    [AllowAnonymous]
+    //    public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordRequest request, CancellationToken ct)
+    //    {
+    //        await _authService.ResetPasswordAsync(request, ct);
+    //        return NoContent();
+    //    }
 
-//    // ---------- احراز هویت دو مرحله‌ای (2FA) ----------
+    //    [HttpPost("change-password")]
+    //    [Authorize]
+    //    public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest request, CancellationToken ct)
+    //    {
+    //        await _authService.ChangePasswordAsync(User.GetUserId(), request, ct);
+    //        return NoContent();
+    //    }
 
-//    [HttpPost("2fa/enable")]
-//    [Authorize]
-//    public async Task<IActionResult> EnableTwoFactor(CancellationToken ct)
-//        => Ok(await _authService.EnableTwoFactorAsync(User.GetUserId(), ct)); // QR / shared key
+    //    // ---------- احراز هویت دو مرحله‌ای (2FA) ----------
 
-//    [HttpPost("2fa/verify")]
-//    [Authorize]
-//    public async Task<IActionResult> VerifyTwoFactor([FromBody] VerifyTwoFactorRequest request, CancellationToken ct)
-//        => Ok(await _authService.VerifyTwoFactorAsync(User.GetUserId(), request, ct)); // recovery codes
+    //    [HttpPost("2fa/enable")]
+    //    [Authorize]
+    //    public async Task<IActionResult> EnableTwoFactor(CancellationToken ct)
+    //        => Ok(await _authService.EnableTwoFactorAsync(User.GetUserId(), ct)); // QR / shared key
 
-//    [HttpPost("2fa/login")]
-//    [AllowAnonymous]
-//    public async Task<IActionResult> LoginWithTwoFactor([FromBody] TwoFactorLoginRequest request, CancellationToken ct)
-//        => Ok(await _authService.LoginWithTwoFactorAsync(request, ct));
+    //    [HttpPost("2fa/verify")]
+    //    [Authorize]
+    //    public async Task<IActionResult> VerifyTwoFactor([FromBody] VerifyTwoFactorRequest request, CancellationToken ct)
+    //        => Ok(await _authService.VerifyTwoFactorAsync(User.GetUserId(), request, ct)); // recovery codes
 
-//    [HttpPost("2fa/disable")]
-//    [Authorize]
-//    public async Task<IActionResult> DisableTwoFactor([FromBody] DisableTwoFactorRequest request, CancellationToken ct)
-//    {
-//        await _authService.DisableTwoFactorAsync(User.GetUserId(), request, ct);
-//        return NoContent();
-//    }
+    //    [HttpPost("2fa/login")]
+    //    [AllowAnonymous]
+    //    public async Task<IActionResult> LoginWithTwoFactor([FromBody] TwoFactorLoginRequest request, CancellationToken ct)
+    //        => Ok(await _authService.LoginWithTwoFactorAsync(request, ct));
 
-//    // ---------- ورود خارجی (Google, ...) ----------
+    //    [HttpPost("2fa/disable")]
+    //    [Authorize]
+    //    public async Task<IActionResult> DisableTwoFactor([FromBody] DisableTwoFactorRequest request, CancellationToken ct)
+    //    {
+    //        await _authService.DisableTwoFactorAsync(User.GetUserId(), request, ct);
+    //        return NoContent();
+    //    }
 
-//    [HttpPost("external-login")]
-//    [AllowAnonymous]
-//    public async Task<IActionResult> ExternalLogin([FromBody] ExternalLoginRequest request, CancellationToken ct)
-//        => Ok(await _authService.ExternalLoginAsync(request, ct));
-//}
+    //    // ---------- ورود خارجی (Google, ...) ----------
+
+    //    [HttpPost("external-login")]
+    //    [AllowAnonymous]
+    //    public async Task<IActionResult> ExternalLogin([FromBody] ExternalLoginRequest request, CancellationToken ct)
+    //        => Ok(await _authService.ExternalLoginAsync(request, ct));
+}

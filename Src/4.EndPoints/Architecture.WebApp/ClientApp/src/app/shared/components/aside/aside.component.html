@@ -1,0 +1,9 @@
+<div class="app-layout-sidebar">
+  <ul>
+    @for (item of menusData(); track item) {
+      <li>
+        <a routerLinkActive="active-link" [routerLink]="item.path">{{ item.title }}</a>
+      </li>
+    }
+  </ul>
+</div>

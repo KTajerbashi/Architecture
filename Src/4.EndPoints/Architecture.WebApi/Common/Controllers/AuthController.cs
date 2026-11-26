@@ -1,7 +1,7 @@
 
 namespace Architecture.WebApi.Common.Controllers;
 
-[Authorize]
+//[Authorize]
 public abstract class AuthController : BaseController
 {
 

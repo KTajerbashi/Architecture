@@ -1,0 +1,425 @@
+@use 'sass:color';
+@use '@angular/material' as mat;
+
+/* ==================================================
+   Theme Variables (Light / Dark)
+================================================== */
+:root {
+  --primary: #1976d2;
+  --info: #0288d1;
+  --secondary: #9e9e9e;
+  --success: #2e7d32;
+  --warning: #f9a825;
+  --danger: #d32f2f;
+  --dark: #424242;
+
+  --surface: #ffffff;
+  --on-surface: #000000;
+
+  --input-bg: #f5f5f5;
+  --input-border: #cccccc;
+  --input-placeholder: #999999;
+  --input-disabled: #e0e0e0;
+}
+
+[data-theme='dark'] {
+  --surface: #121212;
+  --on-surface: #ffffff;
+
+  --input-bg: #1e1e1e;
+  --input-border: #333333;
+  --input-placeholder: #aaaaaa;
+  --input-disabled: #2c2c2c;
+}
+
+/* ==================================================
+   Angular Material Theme
+================================================== */
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+/* ==================================================
+   CSS Reset & Base
+================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  direction: rtl;
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color-scheme: light;
+
+  background-color: var(--surface);
+  color: var(--on-surface);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 0.5rem 0;
+  font-weight: 500;
+}
+p {
+  margin: 0 0 1rem 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+/* ==================================================
+   Buttons
+================================================== */
+$app-btn-colors: (
+  primary: var(--primary),
+  info: var(--info),
+  secondary: var(--secondary),
+  success: var(--success),
+  warning: var(--warning),
+  danger: var(--danger),
+  dark: var(--dark),
+);
+
+@mixin btn-variant($color) {
+  background-color: $color;
+  color: white;
+
+  // &:hover {
+  //   background-color: color.adjust($color, $lightness: 8%);
+  // }
+  // &:active {
+  //   background-color: color.adjust($color, $lightness: -5%);
+  // }
+  // &:focus {
+  //   box-shadow: 0 0 0 3px rgba($color, 0.4);
+  // }
+}
+.app-icon {
+  cursor: pointer;
+  border: 1px solid rgb(231, 231, 231);
+  border-radius: 5px;
+  margin: 2px;
+  padding: 5px;
+}
+.app-icon:hover {
+  border: 1px solid rgb(190, 190, 190);
+}
+.app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  user-select: none;
+  margin: 1px;
+
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.4);
+  }
+  &:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+  }
+
+  @each $name, $color in $app-btn-colors {
+    &-#{$name} {
+      @include btn-variant($color);
+    }
+  }
+
+  &-outline {
+    background-color: transparent;
+    border: 2px solid currentColor;
+
+    @each $name, $color in $app-btn-colors {
+      &-#{$name} {
+        color: $color;
+        border-color: $color;
+      }
+    }
+
+    &:hover {
+      background-color: currentColor;
+      color: white;
+    }
+  }
+
+  &-sm {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  &-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+  }
+
+  &-icon {
+    padding: 0.4rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    justify-content: center;
+    border-radius: 50%;
+
+    i,
+    svg {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+/* ==================================================
+   Forms & Inputs
+================================================== */
+@mixin input-focus($bg) {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.25);
+  // background-color: color.adjust($bg, $lightness: 5%);
+}
+
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--on-surface);
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  transition: all 0.2s ease;
+
+  &:focus {
+    @include input-focus(var(--input-bg));
+  }
+  &:disabled {
+    cursor: not-allowed;
+    background-color: var(--input-disabled);
+    color: var(--input-placeholder);
+    opacity: 0.8;
+  }
+  &::placeholder {
+    color: var(--input-placeholder);
+  }
+}
+
+.input-error {
+  border-color: var(--danger);
+  // background-color: color.adjust(var(--input-bg), $lightness: -5%);
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(211, 47, 47, 0.25);
+  }
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: auto;
+  margin-right: 0.5rem;
+  accent-color: var(--primary);
+  &:disabled {
+    accent-color: var(--input-disabled);
+  }
+}
+
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23999' height='16' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2rem;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+.form-group {
+  margin-bottom: 1rem;
+}
+.app-container {
+  border: 1px solid #898989;
+  box-shadow: 6px 6px 4px 0px #00000047;
+  padding: 10px;
+  margin: 0px;
+  border-radius: 3px;
+}
+.app-container-row {
+  border: 1px solid black;
+  padding: 0;
+  margin: 0;
+}
+
+// app-tree Started
+/* General table styling */
+.app-table-tree {
+  width: 100%;
+  border-collapse: collapse; /* Combines borders into a single border */
+  margin: 25px 0;
+  font-size: 0.9em;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-width: 400px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+  border-radius: 5px 5px 0 0; /* Rounded corners for the top */
+  overflow: hidden; /* Ensures rounded corners clip content */
+}
+
+/* Table header styling */
+.app-table-tree thead tr {
+  background-color: #009879; /* A nice teal color */
+  color: #ffffff;
+  text-align: left;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Table header cells */
+.app-table-tree th {
+  padding: 12px 15px;
+}
+
+/* Table body styling */
+.app-table-tree tbody tr {
+  border-bottom: 1px solid #dddddd;
+  transition: background-color 0.2s ease-in-out; /* Smooth transition for hover effect */
+}
+
+/* Styling for rows on hover */
+.app-table-tree tbody tr:hover {
+  background-color: #f3f3f3; /* Light gray background on hover */
+}
+
+/* Styling for the last row of the table body */
+.app-table-tree tbody tr:last-of-type {
+  border-bottom: 2px solid #009879; /* Stronger border at the bottom */
+}
+
+/* Table data cells */
+.app-table-tree td {
+  padding: 12px 15px;
+}
+
+/* Optional: Add zebra-striping for better readability */
+.app-table-tree tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3; /* Lighter gray for even rows */
+}
+
+/* Optional: Styling for specific elements within cells, e.g., links */
+.app-table-tree td a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.app-table-tree td a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .app-table-tree {
+    box-shadow: none; /* Remove shadow on smaller screens */
+    border-radius: 0;
+  }
+  .app-table-tree thead {
+    display: none; /* Hide the table header on small screens */
+  }
+  .app-table-tree tbody tr {
+    border-bottom: none; /* Remove bottom border for rows */
+    display: block; /* Make rows block elements */
+    margin-bottom: 15px;
+    border: 1px solid #dddddd; /* Add border around each row */
+    border-radius: 5px;
+  }
+  .app-table-tree td {
+    display: block; /* Make cells block elements */
+    text-align: right; /* Align text to the right for RTL languages or better mobile view */
+    padding-left: 50%; /* Make space for the pseudo-element */
+    position: relative;
+  }
+  .app-table-tree td::before {
+    content: attr(data-label); /* Use data-label attribute for header text */
+    position: absolute;
+    left: 10px;
+    width: calc(50% - 20px);
+    padding-right: 10px;
+    white-space: nowrap;
+    font-weight: bold;
+    color: #333;
+    text-align: left; /* Align label text to the left */
+  }
+  .app-table-tree tbody tr:last-of-type {
+    border-bottom: 1px solid #dddddd; /* Reset bottom border */
+  }
+}
+
+.app-text-primary {
+  color: #004792;
+}
+.app-text-warning {
+  color: #ff9900;
+}
+.app-text-danger {
+  color: #ff1e00;
+}
+
+// app-tree Finished
