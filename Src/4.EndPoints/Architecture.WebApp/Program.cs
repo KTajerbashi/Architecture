@@ -1,6 +1,6 @@
-using Architecture.ServiceDefaults;
 using Architecture.Application;
 using Architecture.Infrastructure;
+using Architecture.ServiceDefaults;
 using Architecture.WebApi;
 using Architecture.WebApp.Components;
 using Microsoft.AspNetCore.Components;
@@ -13,18 +13,14 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        // AddServiceDefaults داخل AddWebApi صدا زده می‌شود؛ دوباره صدا نزنید
         builder.AddWebApi();
-
-        builder.Services.AddInfrastructure();
-
         builder.Services.AddApplication();
+        builder.Services.AddInfrastructure();
 
         builder.Services
             .AddRazorComponents()
             .AddInteractiveServerComponents();
 
-        // HttpClient که به همین سرور (همان پورت) اشاره می‌کند
         builder.Services.AddScoped(sp =>
         {
             var nav = sp.GetRequiredService<NavigationManager>();
@@ -33,30 +29,70 @@ public class Program
 
         var app = builder.Build();
 
-        app.MapDefaultEndpoints();
-
         if (!app.Environment.IsDevelopment())
         {
-            app.UseExceptionHandler("/Error");
+            app.UseExceptionHandler("/app/error");
             app.UseHsts();
         }
 
-        app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
         app.UseHttpsRedirection();
 
+        app.UseRouting();
+        app.UseAuthentication();
         app.UseAuthorization();
         app.UseAntiforgery();
 
+        // صفحه not-found فقط برای مسیرهای Blazor
+        app.UseWhen(
+            ctx => ctx.Request.Path.StartsWithSegments("/app"),
+            branch => branch.UseStatusCodePagesWithReExecute(
+                "/app/not-found",
+                createScopeForStatusCodePages: true));
+
+        app.MapDefaultEndpoints();
         app.MapStaticAssets();
 
-        app.UseWebApi();   // Swagger + MapControllers
+        app.UseWebApi();   // /api + Swagger
 
         app.MapRazorComponents<App>()
-            .AddInteractiveServerRenderMode();
+           .AddInteractiveServerRenderMode();
 
-        app.UseWhen(
-            ctx => !ctx.Request.Path.StartsWithSegments("/api"),
-            branch => branch.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true));
+        // fallback آنگولار
+        app.MapFallback(async context =>
+        {
+            var path = context.Request.Path;
+
+            if (path.StartsWithSegments("/api") ||
+                path.StartsWithSegments("/app") ||
+                path.StartsWithSegments("/_framework") ||
+                path.StartsWithSegments("/_blazor") ||
+                path.StartsWithSegments("/_content") ||
+                Path.HasExtension(path.Value))
+            {
+                context.Response.StatusCode = StatusCodes.Status404NotFound;
+                return;
+            }
+
+            var indexFile = app.Environment.WebRootFileProvider.GetFileInfo("index.html");
+
+            if (!indexFile.Exists)
+            {
+                context.Response.StatusCode = StatusCodes.Status404NotFound;
+                await context.Response.WriteAsync(
+                    "Angular build not found. In development open the Angular app via ng serve (https://localhost:42500).");
+                return;
+            }
+
+            context.Response.ContentType = "text/html; charset=utf-8";
+            await context.Response.SendFileAsync(indexFile);
+        });
+
+        if (app.Environment.IsDevelopment())
+        {
+            app.MapGet("/debug/routes", (IEnumerable<EndpointDataSource> sources) =>
+                string.Join("\n", sources.SelectMany(s => s.Endpoints)
+                    .Select(e => e.DisplayName + " => " + (e as RouteEndpoint)?.RoutePattern.RawText)));
+        }
 
         app.Run();
     }

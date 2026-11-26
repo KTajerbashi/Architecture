@@ -7,6 +7,7 @@
       "launchBrowser": true,
       "applicationUrl": "http://orgavix-webapp.dev.localhost:4200",
       "environmentVariables": {
+        "ASPNETCORE_HOSTINGSTARTUPASSEMBLIES": "Microsoft.AspNetCore.SpaProxy",
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
@@ -16,6 +17,7 @@
       "launchBrowser": true,
       "applicationUrl": "https://orgavix-webapp.dev.localhost:42000;http://orgavix-webapp.dev.localhost:4200",
       "environmentVariables": {
+        "ASPNETCORE_HOSTINGSTARTUPASSEMBLIES": "Microsoft.AspNetCore.SpaProxy",
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     }

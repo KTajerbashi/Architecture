@@ -26,6 +26,7 @@ export class AsideComponent implements OnInit {
       { name: 'Group', path: 'group', title: 'Group' },
       { name: 'Privilege', path: 'privilege', title: 'Privilege' },
       { name: 'Menu', path: 'menu', title: 'Menu' },
+      { name: 'App', path: '/app', title: 'App' },
     ];
     this.menusData.set(result);
   }

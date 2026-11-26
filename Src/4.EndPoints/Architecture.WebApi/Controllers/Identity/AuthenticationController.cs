@@ -3,6 +3,7 @@
 //using Microsoft.AspNetCore.Mvc;
 
 namespace Architecture.WebApi.Controllers.Identity;
+
 public class AuthenticationController : BaseController
 {
 
@@ -10,7 +11,11 @@ public class AuthenticationController : BaseController
     public async Task<IActionResult> Index()
     {
         await Task.CompletedTask;
-        return Ok();
+        return Ok(new
+        {
+            success = true,
+            message = "Success"
+        });
     }
 
     //    private readonly IAuthenticationService _authService;
