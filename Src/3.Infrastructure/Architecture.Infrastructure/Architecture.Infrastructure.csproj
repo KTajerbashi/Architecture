@@ -1,0 +1,8 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\1.Domain\Architecture.Domain\Architecture.Domain.csproj" />
+    <ProjectReference Include="..\..\2.Application\Architecture.Application\Architecture.Application.csproj" />
+  </ItemGroup>
+
+</Project>
