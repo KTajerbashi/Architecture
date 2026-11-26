@@ -1,0 +1,310 @@
+{
+  "Architecture.slnx": {
+    "mtime": 1795705005.5332668,
+    "seen": 1795712404.2380676,
+    "ast_hash": "4156c2999a562c6c5633c48312081e0a",
+    "semantic_hash": "4156c2999a562c6c5633c48312081e0a"
+  },
+  "Src/1.Domain/Architecture.Domain/Architecture.Domain.csproj": {
+    "mtime": 1795704875.2079654,
+    "seen": 1795712404.2390316,
+    "ast_hash": "0ee80615c4eec91a7b252ee34f55ae6e",
+    "semantic_hash": "0ee80615c4eec91a7b252ee34f55ae6e"
+  },
+  "Src/1.Domain/Architecture.Domain/GlobalUsings.cs": {
+    "mtime": 1795705836.9890516,
+    "seen": 1795712404.2396247,
+    "ast_hash": "ecaa88f7fa0bf610a5a26cf545dcd3aa",
+    "semantic_hash": "ecaa88f7fa0bf610a5a26cf545dcd3aa"
+  },
+  "Src/2.Application/Architecture.Application/Architecture.Application.csproj": {
+    "mtime": 1795705837.0099816,
+    "seen": 1795712404.2401555,
+    "ast_hash": "b65b051cd7204deb972577993ebb33bd",
+    "semantic_hash": "b65b051cd7204deb972577993ebb33bd"
+  },
+  "Src/2.Application/Architecture.Application/DependencyInjections.cs": {
+    "mtime": 1795705887.8052735,
+    "seen": 1795712404.2406766,
+    "ast_hash": "2d6e5ed221a09e0737dadb15e141dc4b",
+    "semantic_hash": "2d6e5ed221a09e0737dadb15e141dc4b"
+  },
+  "Src/2.Application/Architecture.Application/GlobalUsings.cs": {
+    "mtime": 1795705849.3748198,
+    "seen": 1795712404.2411675,
+    "ast_hash": "f66ddd1f90a95c839aa50bc94586a725",
+    "semantic_hash": "f66ddd1f90a95c839aa50bc94586a725"
+  },
+  "Src/3.Infrastructure/Architecture.Infrastructure/Architecture.Infrastructure.csproj": {
+    "mtime": 1795704875.1789737,
+    "seen": 1795712404.2417269,
+    "ast_hash": "ed121dbaa71b3573b42a7db9e0905397",
+    "semantic_hash": "ed121dbaa71b3573b42a7db9e0905397"
+  },
+  "Src/3.Infrastructure/Architecture.Infrastructure/DependencyInjections.cs": {
+    "mtime": 1795705870.4753578,
+    "seen": 1795712404.2425854,
+    "ast_hash": "580ed65d194ebab0309e14a367ca2e7b",
+    "semantic_hash": "580ed65d194ebab0309e14a367ca2e7b"
+  },
+  "Src/3.Infrastructure/Architecture.Infrastructure/GlobalUsings.cs": {
+    "mtime": 1795707285.7647815,
+    "seen": 1795712404.243145,
+    "ast_hash": "ecaa88f7fa0bf610a5a26cf545dcd3aa",
+    "semantic_hash": "ecaa88f7fa0bf610a5a26cf545dcd3aa"
+  },
+  "Src/4.EndPoints/Architecture.WebApi/Architecture.WebApi.csproj": {
+    "mtime": 1795706182.4390936,
+    "seen": 1795712404.2438362,
+    "ast_hash": "20cbc0190094ef195cb994aa4a06366e",
+    "semantic_hash": "20cbc0190094ef195cb994aa4a06366e"
+  },
+  "Src/4.EndPoints/Architecture.WebApi/Common/Controllers/AuthController.cs": {
+    "mtime": 1795706226.5642805,
+    "seen": 1795712404.2444956,
+    "ast_hash": "875f6cad8d25dbc0307b2ffc2efc7ee9",
+    "semantic_hash": "875f6cad8d25dbc0307b2ffc2efc7ee9"
+  },
+  "Src/4.EndPoints/Architecture.WebApi/Common/Controllers/BaseController.cs": {
+    "mtime": 1795706182.4277177,
+    "seen": 1795712404.2450986,
+    "ast_hash": "93a0cba353217c168cd310192d7443f7",
+    "semantic_hash": "93a0cba353217c168cd310192d7443f7"
+  },
+  "Src/4.EndPoints/Architecture.WebApi/Controllers/Identity/AuthenticationController.cs": {
+    "mtime": 1795707813.7633257,
+    "seen": 1795712404.2461212,
+    "ast_hash": "5cb2299db0717219922dfe5edd1232a0",
+    "semantic_hash": "5cb2299db0717219922dfe5edd1232a0"
+  },
+  "Src/4.EndPoints/Architecture.WebApi/Controllers/Identity/AuthorizationController.cs": {
+    "mtime": 1795707813.7503183,
+    "seen": 1795712404.2468944,
+    "ast_hash": "42dc24a0909fc39bc7a94cdf83e93f75",
+    "semantic_hash": "42dc24a0909fc39bc7a94cdf83e93f75"
+  },
+  "Src/4.EndPoints/Architecture.WebApi/DependencyInjections.cs": {
+    "mtime": 1795705887.792765,
+    "seen": 1795712404.2475772,
+    "ast_hash": "aac954b09f78376bf9abf434f2f98e6e",
+    "semantic_hash": "aac954b09f78376bf9abf434f2f98e6e"
+  },
+  "Src/4.EndPoints/Architecture.WebApi/GlobalUsings.cs": {
+    "mtime": 1795706226.551866,
+    "seen": 1795712404.2482898,
+    "ast_hash": "e453d3a5d2a82dd292e5b704eeb3f1e6",
+    "semantic_hash": "e453d3a5d2a82dd292e5b704eeb3f1e6"
+  },
+  "Src/4.EndPoints/Architecture.WebApi/Program.cs": {
+    "mtime": 1795705946.302063,
+    "seen": 1795712404.2488966,
+    "ast_hash": "029287f4f69d97f7245f09440a01126a",
+    "semantic_hash": "029287f4f69d97f7245f09440a01126a"
+  },
+  "Src/4.EndPoints/Architecture.WebApi/Properties/launchSettings.json": {
+    "mtime": 1795704405.5072844,
+    "seen": 1795712404.2495463,
+    "ast_hash": "6aced9dff3f455131b8b5a17d33d9b0c",
+    "semantic_hash": "6aced9dff3f455131b8b5a17d33d9b0c"
+  },
+  "Src/4.EndPoints/Architecture.WebApi/appsettings.Development.json": {
+    "mtime": 1795627351.6160586,
+    "seen": 1795712404.2501097,
+    "ast_hash": "804b473502a4c415cf75db61c56c32aa",
+    "semantic_hash": "804b473502a4c415cf75db61c56c32aa",
+    "ast_empty": true
+  },
+  "Src/4.EndPoints/Architecture.WebApi/appsettings.json": {
+    "mtime": 1795627351.6170566,
+    "seen": 1795712404.2501185,
+    "ast_hash": "f7e65dde4e5533740a0d57ac9355c0e8",
+    "semantic_hash": "f7e65dde4e5533740a0d57ac9355c0e8",
+    "ast_empty": true
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Architecture.WebApp.csproj": {
+    "mtime": 1795704890.5092435,
+    "seen": 1795712404.2501245,
+    "ast_hash": "bb93313c3291a37293599348a8b7e219",
+    "semantic_hash": "bb93313c3291a37293599348a8b7e219"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/App.razor": {
+    "mtime": 1795627842.683869,
+    "seen": 1795712404.2506533,
+    "ast_hash": "c3207e4f6175a3d4f3f4f152b06fd2ca",
+    "semantic_hash": "c3207e4f6175a3d4f3f4f152b06fd2ca"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/Layout/MainLayout.razor": {
+    "mtime": 1795627843.070072,
+    "seen": 1795712404.2513223,
+    "ast_hash": "75c29fc34d23b44674da8967cc116287",
+    "semantic_hash": "75c29fc34d23b44674da8967cc116287"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/Layout/NavMenu.razor": {
+    "mtime": 1795627843.0746472,
+    "seen": 1795712404.2519138,
+    "ast_hash": "bb12fa15743fd26d802f8d7e8e461801",
+    "semantic_hash": "bb12fa15743fd26d802f8d7e8e461801"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/Layout/ReconnectModal.razor": {
+    "mtime": 1795627843.1444492,
+    "seen": 1795712404.2525508,
+    "ast_hash": "2f2378bed0d87a86800610190fd1da17",
+    "semantic_hash": "2f2378bed0d87a86800610190fd1da17"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/Layout/ReconnectModal.razor.js": {
+    "mtime": 1795627843.1474516,
+    "seen": 1795712404.2532125,
+    "ast_hash": "bdc7a0873231c569cd31aa85311186a3",
+    "semantic_hash": "bdc7a0873231c569cd31aa85311186a3"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/Pages/Counter.razor": {
+    "mtime": 1795627842.5144076,
+    "seen": 1795712404.2537694,
+    "ast_hash": "e6ee184864dfca49bd187e288e7461bb",
+    "semantic_hash": "e6ee184864dfca49bd187e288e7461bb"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/Pages/Error.razor": {
+    "mtime": 1795627842.515408,
+    "seen": 1795712404.2542691,
+    "ast_hash": "895aa385b310af50d09fd583be83b251",
+    "semantic_hash": "895aa385b310af50d09fd583be83b251"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/Pages/Home.razor": {
+    "mtime": 1795627842.5164142,
+    "seen": 1795712404.254823,
+    "ast_hash": "2f5e8a5cde22b2d4d82154b7b0ed5197",
+    "semantic_hash": "2f5e8a5cde22b2d4d82154b7b0ed5197"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/Pages/NotFound.razor": {
+    "mtime": 1795627842.518018,
+    "seen": 1795712404.2554135,
+    "ast_hash": "b43132764687de5710f24e46d3d3f7ff",
+    "semantic_hash": "b43132764687de5710f24e46d3d3f7ff"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/Pages/Weather.razor": {
+    "mtime": 1795627842.5213504,
+    "seen": 1795712404.2561028,
+    "ast_hash": "d17c2cc3403b4f8af37bb74024c4ec75",
+    "semantic_hash": "d17c2cc3403b4f8af37bb74024c4ec75"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/Routes.razor": {
+    "mtime": 1795627842.6901104,
+    "seen": 1795712404.2566676,
+    "ast_hash": "e7369bc27ad40e65009faaaa1e965d93",
+    "semantic_hash": "e7369bc27ad40e65009faaaa1e965d93"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Components/_Imports.razor": {
+    "mtime": 1795627842.6931596,
+    "seen": 1795712404.2572696,
+    "ast_hash": "e394c9ed89dc0d12b803a9cafaa8bc43",
+    "semantic_hash": "e394c9ed89dc0d12b803a9cafaa8bc43"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/DependencyInjections.cs": {
+    "mtime": 1795705919.2524025,
+    "seen": 1795712404.257823,
+    "ast_hash": "a4abca2b05b61178d6d1852f4d599dad",
+    "semantic_hash": "a4abca2b05b61178d6d1852f4d599dad"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/GlobalUsings.cs": {
+    "mtime": 1795707270.927321,
+    "seen": 1795712404.2585251,
+    "ast_hash": "ecaa88f7fa0bf610a5a26cf545dcd3aa",
+    "semantic_hash": "ecaa88f7fa0bf610a5a26cf545dcd3aa"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Program.cs": {
+    "mtime": 1795705919.3681397,
+    "seen": 1795712404.2591245,
+    "ast_hash": "534a7a7d31e1d85b2970c2f15cc054db",
+    "semantic_hash": "534a7a7d31e1d85b2970c2f15cc054db"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/Properties/launchSettings.json": {
+    "mtime": 1795704420.1832676,
+    "seen": 1795712404.2597501,
+    "ast_hash": "3459b462572b61622e10d65b1949bca5",
+    "semantic_hash": "3459b462572b61622e10d65b1949bca5"
+  },
+  "Src/4.EndPoints/Architecture.WebApp/appsettings.Development.json": {
+    "mtime": 1795627842.5414162,
+    "seen": 1795712404.2603886,
+    "ast_hash": "804b473502a4c415cf75db61c56c32aa",
+    "semantic_hash": "804b473502a4c415cf75db61c56c32aa",
+    "ast_empty": true
+  },
+  "Src/4.EndPoints/Architecture.WebApp/appsettings.json": {
+    "mtime": 1795627842.617921,
+    "seen": 1795712404.260396,
+    "ast_hash": "f7e65dde4e5533740a0d57ac9355c0e8",
+    "semantic_hash": "f7e65dde4e5533740a0d57ac9355c0e8",
+    "ast_empty": true
+  },
+  "Src/5.Host/Architecture.AppHost/AppHost.cs": {
+    "mtime": 1795704015.4084394,
+    "seen": 1795712404.260401,
+    "ast_hash": "a5ae0e247172bc0b015fd0e0e16d37f8",
+    "semantic_hash": "a5ae0e247172bc0b015fd0e0e16d37f8"
+  },
+  "Src/5.Host/Architecture.AppHost/Architecture.AppHost.csproj": {
+    "mtime": 1795705343.2956076,
+    "seen": 1795712404.2609572,
+    "ast_hash": "88aa1b2a3dd3b941cbb770fc6a32dc90",
+    "semantic_hash": "88aa1b2a3dd3b941cbb770fc6a32dc90"
+  },
+  "Src/5.Host/Architecture.AppHost/Properties/launchSettings.json": {
+    "mtime": 1795704437.4636388,
+    "seen": 1795712404.2615356,
+    "ast_hash": "defd4509901c98389447f88dd8a46518",
+    "semantic_hash": "defd4509901c98389447f88dd8a46518"
+  },
+  "Src/5.Host/Architecture.AppHost/appsettings.Development.json": {
+    "mtime": 1795627352.614251,
+    "seen": 1795712404.2620373,
+    "ast_hash": "804b473502a4c415cf75db61c56c32aa",
+    "semantic_hash": "804b473502a4c415cf75db61c56c32aa",
+    "ast_empty": true
+  },
+  "Src/5.Host/Architecture.AppHost/appsettings.json": {
+    "mtime": 1795627352.6152525,
+    "seen": 1795712404.2620516,
+    "ast_hash": "5916a5f64bc9c0f3abd78f0fdd075c38",
+    "semantic_hash": "5916a5f64bc9c0f3abd78f0fdd075c38",
+    "ast_empty": true
+  },
+  "Src/5.Host/Architecture.ServiceDefaults/Architecture.ServiceDefaults.csproj": {
+    "mtime": 1795704907.2520587,
+    "seen": 1795712404.2620592,
+    "ast_hash": "c471e3240b23ed0dd85b0982463de227",
+    "semantic_hash": "c471e3240b23ed0dd85b0982463de227"
+  },
+  "Src/5.Host/Architecture.ServiceDefaults/Extensions.cs": {
+    "mtime": 1795703803.0292451,
+    "seen": 1795712404.2626705,
+    "ast_hash": "16ad792742f8f3aa765b9e6d0f12da7b",
+    "semantic_hash": "16ad792742f8f3aa765b9e6d0f12da7b"
+  },
+  "Src/SharedKernel/Architecture.SharedKernel/Architecture.SharedKernel.csproj": {
+    "mtime": 1795704909.7173388,
+    "seen": 1795712404.2632189,
+    "ast_hash": "2ea3c878d3310fa03e1df96f0e4f7d1f",
+    "semantic_hash": "2ea3c878d3310fa03e1df96f0e4f7d1f"
+  },
+  "Src/SharedKernel/Architecture.SharedKernel/GlobalUsings.cs": {
+    "mtime": 1795707309.6374557,
+    "seen": 1795712404.2636938,
+    "ast_hash": "ecaa88f7fa0bf610a5a26cf545dcd3aa",
+    "semantic_hash": "ecaa88f7fa0bf610a5a26cf545dcd3aa"
+  },
+  "aspire.config.json": {
+    "mtime": 1795627352.6182485,
+    "seen": 1795712404.264064,
+    "ast_hash": "65268629d66dfee19907eb2eeae04bce",
+    "semantic_hash": "65268629d66dfee19907eb2eeae04bce",
+    "ast_empty": true
+  },
+  "global.json": {
+    "mtime": 1795704693.7040424,
+    "seen": 1795712404.2640762,
+    "ast_hash": "bdee37a3120db3db02f10e5d1caeac3d",
+    "semantic_hash": "bdee37a3120db3db02f10e5d1caeac3d",
+    "ast_empty": true
+  }
+}

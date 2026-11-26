@@ -1,0 +1,414 @@
+{
+  "communities": {
+    "0": [
+      "architecture",
+      "nuget_aspire_hosting_apphost",
+      "nuget_aspire_hosting_dotnet",
+      "nuget_microsoft_aspnetcore_openapi",
+      "nuget_microsoft_extensions_dependencyinjection_abstractions",
+      "nuget_microsoft_extensions_http_resilience",
+      "nuget_microsoft_extensions_servicediscovery",
+      "nuget_opentelemetry_exporter_opentelemetryprotocol",
+      "nuget_opentelemetry_extensions_hosting",
+      "nuget_opentelemetry_instrumentation_aspnetcore",
+      "nuget_opentelemetry_instrumentation_http",
+      "nuget_opentelemetry_instrumentation_runtime",
+      "src_1_domain_architecture_domain_architecture_domain",
+      "src_1_domain_architecture_domain_architecture_domain_csproj_sdk_microsoft_net_sdk",
+      "src_2_application_architecture_application_architecture_application",
+      "src_3_infrastructure_architecture_infrastructure_architecture_infrastructure",
+      "src_4_endpoints_architecture_webapi_architecture_webapi",
+      "src_4_endpoints_architecture_webapi_architecture_webapi_csproj_sdk_microsoft_net_sdk_web",
+      "src_4_endpoints_architecture_webapp_architecture_webapp",
+      "src_5_host_architecture_apphost_architecture_apphost",
+      "src_5_host_architecture_servicedefaults_architecture_servicedefaults",
+      "src_sharedkernel_architecture_sharedkernel_architecture_sharedkernel"
+    ],
+    "1": [
+      "src_5_host_architecture_apphost_properties_launchsettings",
+      "src_5_host_architecture_apphost_properties_launchsettings_environmentvariables_aspire_allow_unsecured_transport",
+      "src_5_host_architecture_apphost_properties_launchsettings_environmentvariables_aspire_dashboard_otlp_endpoint_url",
+      "src_5_host_architecture_apphost_properties_launchsettings_environmentvariables_aspire_resource_service_endpoint_url",
+      "src_5_host_architecture_apphost_properties_launchsettings_environmentvariables_aspnetcore_environment",
+      "src_5_host_architecture_apphost_properties_launchsettings_environmentvariables_dotnet_environment",
+      "src_5_host_architecture_apphost_properties_launchsettings_http_applicationurl",
+      "src_5_host_architecture_apphost_properties_launchsettings_http_commandname",
+      "src_5_host_architecture_apphost_properties_launchsettings_http_dotnetrunmessages",
+      "src_5_host_architecture_apphost_properties_launchsettings_http_environmentvariables",
+      "src_5_host_architecture_apphost_properties_launchsettings_http_launchbrowser",
+      "src_5_host_architecture_apphost_properties_launchsettings_https_applicationurl",
+      "src_5_host_architecture_apphost_properties_launchsettings_https_commandname",
+      "src_5_host_architecture_apphost_properties_launchsettings_https_dotnetrunmessages",
+      "src_5_host_architecture_apphost_properties_launchsettings_https_environmentvariables",
+      "src_5_host_architecture_apphost_properties_launchsettings_https_launchbrowser",
+      "src_5_host_architecture_apphost_properties_launchsettings_profiles",
+      "src_5_host_architecture_apphost_properties_launchsettings_profiles_http",
+      "src_5_host_architecture_apphost_properties_launchsettings_profiles_https",
+      "src_5_host_architecture_apphost_properties_launchsettings_schema"
+    ],
+    "2": [
+      "src_4_endpoints_architecture_webapi_properties_launchsettings",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_environmentvariables_aspnetcore_environment",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_http_applicationurl",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_http_commandname",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_http_dotnetrunmessages",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_http_environmentvariables",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_http_launchbrowser",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_https_applicationurl",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_https_commandname",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_https_dotnetrunmessages",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_https_environmentvariables",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_https_launchbrowser",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_profiles",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_profiles_http",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_profiles_https",
+      "src_4_endpoints_architecture_webapi_properties_launchsettings_schema"
+    ],
+    "3": [
+      "src_4_endpoints_architecture_webapp_properties_launchsettings",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_environmentvariables_aspnetcore_environment",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_http_applicationurl",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_http_commandname",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_http_dotnetrunmessages",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_http_environmentvariables",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_http_launchbrowser",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_https_applicationurl",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_https_commandname",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_https_dotnetrunmessages",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_https_environmentvariables",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_https_launchbrowser",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_profiles",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_profiles_http",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_profiles_https",
+      "src_4_endpoints_architecture_webapp_properties_launchsettings_schema"
+    ],
+    "4": [
+      "architecture_webapp_components",
+      "architecture_webapp_components_layout",
+      "csharp_namespace:46d7755ee845373d",
+      "microsoft_aspnetcore_components_forms",
+      "microsoft_aspnetcore_components_routing",
+      "microsoft_aspnetcore_components_web",
+      "microsoft_aspnetcore_components_web_rendermode",
+      "microsoft_aspnetcore_components_web_virtualization",
+      "microsoft_jsinterop",
+      "src_4_endpoints_architecture_webapp_components_imports",
+      "src_4_endpoints_architecture_webapp_dependencyinjections",
+      "src_4_endpoints_architecture_webapp_dependencyinjections_architecture_webapp_dependencyinjections",
+      "src_4_endpoints_architecture_webapp_dependencyinjections_architecture_webapp_dependencyinjections_addwebapp",
+      "src_4_endpoints_architecture_webapp_program",
+      "system_net_http_json"
+    ],
+    "5": [
+      "csharp_namespace:95d3494711b0106a",
+      "microsoft_aspnetcore_builder",
+      "microsoft_aspnetcore_diagnostics_healthchecks",
+      "microsoft_extensions_dependencyinjection",
+      "microsoft_extensions_diagnostics_healthchecks",
+      "microsoft_extensions_hosting",
+      "microsoft_extensions_logging",
+      "microsoft_extensions_servicediscovery",
+      "opentelemetry",
+      "opentelemetry_metrics",
+      "opentelemetry_trace",
+      "src_2_application_architecture_application_globalusings",
+      "src_3_infrastructure_architecture_infrastructure_dependencyinjections",
+      "src_5_host_architecture_servicedefaults_extensions"
+    ],
+    "6": [
+      "csharp_namespace:164c21c6030748b6",
+      "csharp_namespace:84dbea5aad4217e2",
+      "csharp_namespace:d6b482a7ba55abca",
+      "iservicecollection",
+      "src_2_application_architecture_application_dependencyinjections",
+      "src_2_application_architecture_application_dependencyinjections_architecture_application_dependencyinjections",
+      "src_2_application_architecture_application_dependencyinjections_architecture_application_dependencyinjections_addapplication",
+      "src_3_infrastructure_architecture_infrastructure_dependencyinjections_architecture_infrastructure_dependencyinjections",
+      "src_3_infrastructure_architecture_infrastructure_dependencyinjections_architecture_infrastructure_dependencyinjections_addinfrastructure",
+      "src_4_endpoints_architecture_webapi_dependencyinjections",
+      "src_4_endpoints_architecture_webapi_dependencyinjections_architecture_webapi_dependencyinjections",
+      "src_4_endpoints_architecture_webapi_dependencyinjections_architecture_webapi_dependencyinjections_addwebapi",
+      "src_4_endpoints_architecture_webapi_program"
+    ],
+    "7": [
+      "app",
+      "src_4_endpoints_architecture_webapi_program_architecture_webapi_program",
+      "src_4_endpoints_architecture_webapi_program_architecture_webapi_program_main",
+      "src_4_endpoints_architecture_webapp_program_architecture_webapp_program",
+      "src_4_endpoints_architecture_webapp_program_architecture_webapp_program_main",
+      "src_5_host_architecture_servicedefaults_extensions_architecture_servicedefaults_extensions",
+      "src_5_host_architecture_servicedefaults_extensions_architecture_servicedefaults_extensions_adddefaulthealthchecks",
+      "src_5_host_architecture_servicedefaults_extensions_architecture_servicedefaults_extensions_addopentelemetryexporters",
+      "src_5_host_architecture_servicedefaults_extensions_architecture_servicedefaults_extensions_addservicedefaults",
+      "src_5_host_architecture_servicedefaults_extensions_architecture_servicedefaults_extensions_configureopentelemetry",
+      "src_5_host_architecture_servicedefaults_extensions_architecture_servicedefaults_extensions_mapdefaultendpoints",
+      "webapplication"
+    ],
+    "8": [
+      "controllerbase",
+      "csharp_namespace:dfdc14797f0b6b9d",
+      "microsoft_aspnetcore_authorization",
+      "microsoft_aspnetcore_mvc",
+      "src_4_endpoints_architecture_webapi_common_controllers_authcontroller",
+      "src_4_endpoints_architecture_webapi_common_controllers_authcontroller_architecture_webapi_common_controllers_authcontroller",
+      "src_4_endpoints_architecture_webapi_common_controllers_basecontroller",
+      "src_4_endpoints_architecture_webapi_common_controllers_basecontroller_architecture_webapi_common_controllers_basecontroller",
+      "src_4_endpoints_architecture_webapi_globalusings"
+    ],
+    "9": [
+      "src_4_endpoints_architecture_webapp_components_layout_reconnectmodal_razor",
+      "src_4_endpoints_architecture_webapp_components_layout_reconnectmodal_razor_handlereconnectstatechanged",
+      "src_4_endpoints_architecture_webapp_components_layout_reconnectmodal_razor_reconnectmodal",
+      "src_4_endpoints_architecture_webapp_components_layout_reconnectmodal_razor_resume",
+      "src_4_endpoints_architecture_webapp_components_layout_reconnectmodal_razor_resumebutton",
+      "src_4_endpoints_architecture_webapp_components_layout_reconnectmodal_razor_retry",
+      "src_4_endpoints_architecture_webapp_components_layout_reconnectmodal_razor_retrybutton",
+      "src_4_endpoints_architecture_webapp_components_layout_reconnectmodal_razor_retrywhendocumentbecomesvisible"
+    ],
+    "10": [
+      "headoutlet",
+      "importmap",
+      "reconnectmodal",
+      "resourcepreloader",
+      "routes",
+      "src_4_endpoints_architecture_webapp_components_app"
+    ],
+    "11": [
+      "focusonnavigate",
+      "found",
+      "router",
+      "routeview",
+      "src_4_endpoints_architecture_webapp_components_routes"
+    ],
+    "12": [
+      "src_4_endpoints_architecture_webapp_components_pages_error",
+      "src_4_endpoints_architecture_webapp_components_pages_error_oninitialized",
+      "src_4_endpoints_architecture_webapp_components_pages_error_razor_pagetitle",
+      "system_diagnostics"
+    ],
+    "13": [
+      "src_4_endpoints_architecture_webapp_components_pages_counter",
+      "src_4_endpoints_architecture_webapp_components_pages_counter_incrementcount",
+      "src_4_endpoints_architecture_webapp_components_pages_counter_razor_pagetitle"
+    ],
+    "14": [
+      "src_4_endpoints_architecture_webapp_components_pages_weather",
+      "src_4_endpoints_architecture_webapp_components_pages_weather_oninitializedasync",
+      "src_4_endpoints_architecture_webapp_components_pages_weather_razor_pagetitle"
+    ],
+    "15": [
+      "navlink",
+      "src_4_endpoints_architecture_webapp_components_layout_navmenu"
+    ],
+    "16": [
+      "navmenu",
+      "src_4_endpoints_architecture_webapp_components_layout_mainlayout"
+    ],
+    "17": [
+      "src_4_endpoints_architecture_webapp_components_pages_home",
+      "src_4_endpoints_architecture_webapp_components_pages_home_razor_pagetitle"
+    ],
+    "18": [
+      "src_1_domain_architecture_domain_globalusings"
+    ],
+    "19": [
+      "src_3_infrastructure_architecture_infrastructure_globalusings"
+    ],
+    "20": [
+      "src_4_endpoints_architecture_webapi_controllers_identity_authenticationcontroller"
+    ],
+    "21": [
+      "src_4_endpoints_architecture_webapi_controllers_identity_authorizationcontroller"
+    ],
+    "22": [
+      "src_4_endpoints_architecture_webapp_components_layout_reconnectmodal"
+    ],
+    "23": [
+      "src_4_endpoints_architecture_webapp_components_pages_notfound"
+    ],
+    "24": [
+      "src_4_endpoints_architecture_webapp_globalusings"
+    ],
+    "25": [
+      "src_5_host_architecture_apphost_apphost"
+    ],
+    "26": [
+      "src_sharedkernel_architecture_sharedkernel_globalusings"
+    ]
+  },
+  "cohesion": {
+    "0": 0.16017316017316016,
+    "1": 0.12105263157894737,
+    "2": 0.13333333333333333,
+    "3": 0.13333333333333333,
+    "4": 0.14285714285714285,
+    "5": 0.14285714285714285,
+    "6": 0.15384615384615385,
+    "7": 0.24242424242424243,
+    "8": 0.25,
+    "9": 0.32142857142857145,
+    "10": 0.3333333333333333,
+    "11": 0.4,
+    "12": 0.5,
+    "13": 0.6666666666666666,
+    "14": 0.6666666666666666,
+    "15": 1.0,
+    "16": 1.0,
+    "17": 1.0,
+    "18": 1.0,
+    "19": 1.0,
+    "20": 1.0,
+    "21": 1.0,
+    "22": 1.0,
+    "23": 1.0,
+    "24": 1.0,
+    "25": 1.0,
+    "26": 1.0
+  },
+  "gods": [
+    {
+      "id": "src_5_host_architecture_servicedefaults_architecture_servicedefaults",
+      "label": "Architecture.ServiceDefaults",
+      "degree": 11
+    },
+    {
+      "id": "src_4_endpoints_architecture_webapi_architecture_webapi",
+      "label": "Architecture.WebApi",
+      "degree": 8
+    },
+    {
+      "id": "src_5_host_architecture_servicedefaults_extensions_architecture_servicedefaults_extensions",
+      "label": "Extensions",
+      "degree": 6
+    },
+    {
+      "id": "src_2_application_architecture_application_architecture_application",
+      "label": "Architecture.Application",
+      "degree": 6
+    },
+    {
+      "id": "src_5_host_architecture_apphost_architecture_apphost",
+      "label": "Architecture.AppHost",
+      "degree": 6
+    },
+    {
+      "id": "src_1_domain_architecture_domain_architecture_domain_csproj_sdk_microsoft_net_sdk",
+      "label": "Microsoft.NET.Sdk",
+      "degree": 6
+    },
+    {
+      "id": "src_5_host_architecture_apphost_properties_launchsettings_http_environmentvariables",
+      "label": "environmentVariables",
+      "degree": 6
+    },
+    {
+      "id": "src_5_host_architecture_apphost_properties_launchsettings_profiles_http",
+      "label": "http",
+      "degree": 6
+    },
+    {
+      "id": "src_5_host_architecture_apphost_properties_launchsettings_profiles_https",
+      "label": "https",
+      "degree": 6
+    },
+    {
+      "id": "src_4_endpoints_architecture_webapi_properties_launchsettings_profiles_http",
+      "label": "http",
+      "degree": 6
+    }
+  ],
+  "surprises": [
+    {
+      "source": "Architecture.WebApp",
+      "target": "Microsoft.NET.Sdk.Web",
+      "source_files": [
+        "Src/4.EndPoints/Architecture.WebApp/Architecture.WebApp.csproj",
+        "Src/4.EndPoints/Architecture.WebApi/Architecture.WebApi.csproj"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "peripheral node `Microsoft.NET.Sdk.Web` unexpectedly reaches hub `Architecture.WebApp`"
+    },
+    {
+      "source": "Architecture.SharedKernel",
+      "target": "Microsoft.NET.Sdk",
+      "source_files": [
+        "Src/SharedKernel/Architecture.SharedKernel/Architecture.SharedKernel.csproj",
+        "Src/1.Domain/Architecture.Domain/Architecture.Domain.csproj"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "peripheral node `Architecture.SharedKernel` unexpectedly reaches hub `Microsoft.NET.Sdk`"
+    },
+    {
+      "source": "AuthController",
+      "target": "BaseController",
+      "source_files": [
+        "Src/4.EndPoints/Architecture.WebApi/Common/Controllers/AuthController.cs",
+        "Src/4.EndPoints/Architecture.WebApi/Common/Controllers/BaseController.cs"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "inherits",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "Architecture.Application",
+      "target": "Microsoft.NET.Sdk",
+      "source_files": [
+        "Src/2.Application/Architecture.Application/Architecture.Application.csproj",
+        "Src/1.Domain/Architecture.Domain/Architecture.Domain.csproj"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "cross-file semantic connection"
+    },
+    {
+      "source": "Architecture.Infrastructure",
+      "target": "Microsoft.NET.Sdk",
+      "source_files": [
+        "Src/3.Infrastructure/Architecture.Infrastructure/Architecture.Infrastructure.csproj",
+        "Src/1.Domain/Architecture.Domain/Architecture.Domain.csproj"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "cross-file semantic connection"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `Architecture.ServiceDefaults` connect `IServiceCollection` to `_Imports.razor`, `Extensions.cs`?",
+      "why": "High betweenness centrality (0.027) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `Aspire.Hosting.AppHost (17.0.0)`, `Aspire.Hosting.Dotnet (17.0.0)`, `Microsoft.AspNetCore.OpenApi (10.0.15)` to the rest of the system?",
+      "why": "35 weakly-connected nodes found - possible missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `environmentVariables` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.12105263157894737 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Extensions` connect `Extensions` to `Extensions.cs`?",
+      "why": "High betweenness centrality (0.014) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `http` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `http` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `_Imports.razor` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected."
+    }
+  ]
+}
