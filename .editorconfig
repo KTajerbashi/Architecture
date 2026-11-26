@@ -19,7 +19,6 @@ trim_trailing_whitespace = false
 csharp_style_namespace_declarations = file_scoped:error
 dotnet_sort_system_directives_first = true
 dotnet_separate_import_directive_groups = false
-
 # var
 csharp_style_var_for_built_in_types = false:suggestion
 csharp_style_var_when_type_is_apparent = true:suggestion
@@ -56,6 +55,9 @@ dotnet_naming_style.underscore_camel.required_prefix = _
 dotnet_naming_style.underscore_camel.capitalization = camel_case
 
 # Analyzer severities (با TreatWarningsAsErrors خطا می‌شوند)
-dotnet_diagnostic.IDE0005.severity = warning   # unnecessary using
+dotnet_diagnostic.IDE0005.severity = error   # unnecessary using
 dotnet_diagnostic.CA1707.severity = none       # underscore در نام تست‌ها مجاز
 dotnet_diagnostic.CA2007.severity = none       # ConfigureAwait در ASP.NET لازم نیست
+
+# Remove unnecessary imports
+dotnet_style_namespace_match_folder = true
