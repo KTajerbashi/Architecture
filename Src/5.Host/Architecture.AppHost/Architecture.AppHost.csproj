@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UserSecretsId>9bd5d373-e4fd-47cb-b1e5-799804669223</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\4.EndPoints\Architecture.WebApi\Architecture.WebApi.csproj" />
+    <ProjectReference Include="..\..\4.EndPoints\Architecture.WebApp\Architecture.WebApp.csproj" />
+  </ItemGroup>
+
+</Project>
