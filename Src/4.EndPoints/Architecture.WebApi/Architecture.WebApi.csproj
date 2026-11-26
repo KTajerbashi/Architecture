@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\2.Application\Architecture.Application\Architecture.Application.csproj" />
+		<ProjectReference Include="..\..\3.Infrastructure\Architecture.Infrastructure\Architecture.Infrastructure.csproj" />
+		<ProjectReference Include="..\..\5.Host\Architecture.ServiceDefaults\Architecture.ServiceDefaults.csproj" />
+	</ItemGroup>
+
+</Project>
