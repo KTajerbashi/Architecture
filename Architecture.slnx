@@ -1,1 +1,33 @@
-<Solution />
+<Solution>
+  <Folder Name="/Documents/">
+    <File Path="Architecture.md" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/Src/" />
+  <Folder Name="/Src/1.Domain/">
+    <Project Path="Src/1.Domain/Architecture.Domain/Architecture.Domain.csproj" Id="0a6426ac-9357-4d22-96cd-d7718997d16b" />
+  </Folder>
+  <Folder Name="/Src/2.Application/">
+    <Project Path="Src/2.Application/Architecture.Application/Architecture.Application.csproj" Id="f634e8c5-647d-41e1-851b-d529dfb416f9" />
+  </Folder>
+  <Folder Name="/Src/3.Infrastructure/">
+    <Project Path="Src/3.Infrastructure/Architecture.Infrastructure/Architecture.Infrastructure.csproj" Id="34c3c951-d6be-46d3-8bf5-682bfdb4292f" />
+  </Folder>
+  <Folder Name="/Src/4.EndPoints/">
+    <Project Path="Src/4.EndPoints/Architecture.WebApi/Architecture.WebApi.csproj" />
+    <Project Path="Src/4.EndPoints/Architecture.WebApp/Architecture.WebApp.csproj" />
+  </Folder>
+  <Folder Name="/Src/5.Host/">
+    <Project Path="Src/5.Host/Architecture.AppHost/Architecture.AppHost.csproj" />
+    <Project Path="Src/5.Host/Architecture.ServiceDefaults/Architecture.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/Src/SharedKernel/">
+    <Project Path="Src/SharedKernel/Architecture.SharedKernel/Architecture.SharedKernel.csproj" Id="ffca9285-1f8e-48bf-8668-11eb681fbfd3" />
+  </Folder>
+  <Folder Name="/Tests/" />
+</Solution>
