@@ -10,7 +10,6 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
     <InterceptorsNamespaces>$(InterceptorsNamespaces);Microsoft.AspNetCore.OpenApi.Generated</InterceptorsNamespaces>
 
-    <!-- SPA Configuration -->
     <SpaRoot>ClientApp\</SpaRoot>
     <SpaProxyServerUrl>https://localhost:42500</SpaProxyServerUrl>
     <SpaProxyLaunchCommand>npm start</SpaProxyLaunchCommand>
@@ -18,6 +17,10 @@
     <RootNamespace>Architecture.WebApp</RootNamespace>
     <AssemblyName>Architecture.WebApp</AssemblyName>
 
+    <!-- جلوگیری از خطای Microsoft.TypeScript.MSBuild -->
+    <TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
+    <!-- node_modules و dist وارد glob پیش‌فرض SDK نشوند -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);$(SpaRoot)node_modules\**;$(SpaRoot)dist\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -66,28 +69,27 @@
     <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
   </PropertyGroup>
 
-  <Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
+  <Target Name="PublishAngular" AfterTargets="ComputeFilesToPublish">
+
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm install" Condition="!Exists('$(SpaRoot)node_modules')" />
 
     <Exec WorkingDirectory="$(SpaRoot)" Command="npm run build -- --configuration production" />
 
     <ItemGroup>
+      <!-- Angular 17+ : dist\<name>\browser\** -->
+      <DistFiles Include="$(SpaRoot)dist\*\browser\**" />
 
-      <DistFiles Include="$(SpaRoot)dist\**;$(SpaRoot)dist-server\**" />
+      <!-- اگر Angular قدیمی‌تر است (≤16)، خط بالا را حذف و این را فعال کنید:
+    <DistFiles Include="$(SpaRoot)dist\**" /> -->
 
-      <ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
-
+      <ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')">
         <RelativePath>wwwroot\%(RecursiveDir)%(FileName)%(Extension)</RelativePath>
-
         <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-
         <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-
       </ResolvedFileToPublish>
-
     </ItemGroup>
 
   </Target>
-
   <!-- Project References -->
   <ItemGroup>
 
