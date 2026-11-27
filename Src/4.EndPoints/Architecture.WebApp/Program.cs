@@ -1,6 +1,9 @@
 using Architecture.Application;
 using Architecture.Infrastructure;
+using Architecture.Infrastructure.Identity.Entities;
+using Architecture.Infrastructure.Persistence.Extensions;
 using Architecture.ServiceDefaults;
+using Architecture.SharedKernel.Extensions;
 using Architecture.WebApi;
 using Architecture.WebApp.Components;
 using Microsoft.AspNetCore.Components;
@@ -9,13 +12,21 @@ namespace Architecture.WebApp;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        builder.AddWebApi();
+        IConfiguration configuration = builder.Configuration;
+
+        var assemblies = "Architecture".GetAssemblies().ToArray();
+
+        builder.AddWebApp(assemblies);
+
+        builder.AddWebApi(assemblies);
+
         builder.Services.AddApplication();
-        builder.Services.AddInfrastructure();
+
+        builder.Services.AddInfrastructure(configuration);
 
         builder.Services
             .AddRazorComponents()
@@ -26,6 +37,7 @@ public class Program
             var nav = sp.GetRequiredService<NavigationManager>();
             return new HttpClient { BaseAddress = new Uri(nav.BaseUri) };
         });
+
 
         var app = builder.Build();
 
@@ -92,8 +104,11 @@ public class Program
             app.MapGet("/debug/routes", (IEnumerable<EndpointDataSource> sources) =>
                 string.Join("\n", sources.SelectMany(s => s.Endpoints)
                     .Select(e => e.DisplayName + " => " + (e as RouteEndpoint)?.RoutePattern.RawText)));
+
+
+            await app.Services.ApplyMigrationAsync();
         }
 
-        app.Run();
+        await app.RunAsync();
     }
 }

@@ -1,10 +1,13 @@
+
 namespace Architecture.WebApp;
 
 public static class DependencyInjections
 {
-    public static IServiceCollection AddWebApp(this IServiceCollection services)
+    public static WebApplicationBuilder AddWebApp(this WebApplicationBuilder builder, Assembly[] assemblies)
     {
-        return services;
+
+
+        return builder;
     }
 
 }
