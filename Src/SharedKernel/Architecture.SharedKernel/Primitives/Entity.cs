@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations.Schema;
 using Architecture.SharedKernel.Guards;
 
 namespace Architecture.SharedKernel.Primitives;
@@ -15,8 +16,27 @@ public abstract class Entity<TId> : IEquatable<Entity<TId>>
     {
         Id = default!;
     }
-
+    public virtual void Delete()
+    {
+        IsDeleted = true;
+        IsActive = false;
+    }
+    public virtual void Restore()
+    {
+        IsDeleted = false;
+        IsActive = true;
+    }
+    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
     public TId Id { get; protected set; }
+    public EntityId EntityId { get; protected set; } = EntityId.Generate();
+    public int CreatedByUserRoleId { get; protected set; }
+    public DateTime CreatedDate { get; protected set; }
+
+    public int? UpdatedByUserRoleId { get; protected set; }
+    public DateTime? UpdatedDate { get; protected set; }
+
+    public bool IsActive { get; protected set; }
+    public bool IsDeleted { get; protected set; }
 
     public bool Equals(Entity<TId>? other)
     {
