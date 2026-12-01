@@ -4,13 +4,10 @@ namespace Architecture.SharedKernel.Enums;
 
 public enum MenuLevelEnum : byte
 {
-    [Description("")]
-    Aggregate = 1,
+    [Description("مسیر")]
+    Link = 1,
 
-    [Description("")]
+    [Description("شاخص")]
     Sub = 2,
-
-    [Description("")]
-    Link = 3,
 
 }

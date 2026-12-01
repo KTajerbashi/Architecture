@@ -3,13 +3,13 @@ namespace Architecture.SharedKernel.ContextUser;
 public interface IUser
 {
     // User Identity
-    Guid? UserId { get; }
+    int? UserId { get; }
 
     // Active User Role Membership
-    Guid? UserRoleId { get; }
+    int? UserRoleId { get; }
 
     // Identity Role
-    Guid? RoleId { get; }
+    int? RoleId { get; }
 
     // Role Information
     string RoleTitle { get; }

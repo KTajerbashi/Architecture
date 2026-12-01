@@ -1,4 +1,3 @@
-
 using Architecture.Domain.Aggregates.Security;
 using Architecture.Domain.Aggregates.Setting;
 using Architecture.Infrastructure.Identity.Entities;
@@ -52,7 +51,6 @@ public static class InitialSeedData
         CancellationToken cancellationToken)
     {
         // 1. User
-
         var user = await userManager.FindByNameAsync(AdminUserName);
 
         if (user is null)
@@ -79,9 +77,7 @@ public static class InitialSeedData
 
         if (role is null)
         {
-            role = RoleEntity.Create(
-                AdminRoleName,
-                "Access to all system");
+            role = RoleEntity.Create(AdminRoleName, "Access to all system");
 
             var roleResult = await roleManager.CreateAsync(role);
 
@@ -137,6 +133,7 @@ public static class InitialSeedData
         if (!await context.Menus.AnyAsync())
         {
             var data = InitialSeedMenuData.InitialMenus();
+
             await context.Set<MenuEntity>().AddRangeAsync(data);
             await context.SaveChangesAsync();
         }

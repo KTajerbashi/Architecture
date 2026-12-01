@@ -278,7 +278,7 @@ namespace Architecture.Infrastructure.Migrations
                     Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     TitleEn = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Icon = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Path = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Path = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Level = table.Column<byte>(type: "tinyint", nullable: false),
                     OrderNo = table.Column<int>(type: "int", nullable: false),
                     MenuType = table.Column<byte>(type: "tinyint", nullable: false),
@@ -405,6 +405,8 @@ namespace Architecture.Infrastructure.Migrations
                 schema: "Security",
                 columns: table => new
                 {
+                    UserId = table.Column<int>(type: "int", nullable: false),
+                    RoleId = table.Column<int>(type: "int", nullable: false),
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     EntityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
@@ -414,13 +416,11 @@ namespace Architecture.Infrastructure.Migrations
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
-                    IsCurrent = table.Column<bool>(type: "bit", nullable: false),
-                    UserId = table.Column<int>(type: "int", nullable: false),
-                    RoleId = table.Column<int>(type: "int", nullable: false)
+                    IsCurrent = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_UserRoles", x => x.Id);
+                    table.PrimaryKey("PK_UserRoles", x => new { x.UserId, x.RoleId });
                     table.ForeignKey(
                         name: "FK_UserRoles_Roles_RoleId",
                         column: x => x.RoleId,
@@ -475,7 +475,8 @@ namespace Architecture.Infrastructure.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     GroupId = table.Column<int>(type: "int", nullable: false),
                     UserRoleId = table.Column<int>(type: "int", nullable: false),
-                    UserRoleEntityId = table.Column<int>(type: "int", nullable: true),
+                    UserRoleEntityRoleId = table.Column<int>(type: "int", nullable: true),
+                    UserRoleEntityUserId = table.Column<int>(type: "int", nullable: true),
                     EntityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CreatedByUserRoleId = table.Column<int>(type: "int", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -495,11 +496,11 @@ namespace Architecture.Infrastructure.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_UserRoleGroups_UserRoles_UserRoleEntityId",
-                        column: x => x.UserRoleEntityId,
+                        name: "FK_UserRoleGroups_UserRoles_UserRoleEntityUserId_UserRoleEntityRoleId",
+                        columns: x => new { x.UserRoleEntityUserId, x.UserRoleEntityRoleId },
                         principalSchema: "Security",
                         principalTable: "UserRoles",
-                        principalColumn: "Id");
+                        principalColumns: new[] { "UserId", "RoleId" });
                 });
 
             migrationBuilder.CreateTable(
@@ -512,7 +513,8 @@ namespace Architecture.Infrastructure.Migrations
                     IsGrant = table.Column<bool>(type: "bit", nullable: false),
                     PrivilegeId = table.Column<int>(type: "int", nullable: false),
                     UserRoleId = table.Column<int>(type: "int", nullable: false),
-                    UserRoleEntityId = table.Column<int>(type: "int", nullable: true),
+                    UserRoleEntityRoleId = table.Column<int>(type: "int", nullable: true),
+                    UserRoleEntityUserId = table.Column<int>(type: "int", nullable: true),
                     UserRolePrivilegeEntityId = table.Column<int>(type: "int", nullable: true),
                     EntityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CreatedByUserRoleId = table.Column<int>(type: "int", nullable: false),
@@ -539,11 +541,11 @@ namespace Architecture.Infrastructure.Migrations
                         principalTable: "UserRolePrivileges",
                         principalColumn: "Id");
                     table.ForeignKey(
-                        name: "FK_UserRolePrivileges_UserRoles_UserRoleEntityId",
-                        column: x => x.UserRoleEntityId,
+                        name: "FK_UserRolePrivileges_UserRoles_UserRoleEntityUserId_UserRoleEntityRoleId",
+                        columns: x => new { x.UserRoleEntityUserId, x.UserRoleEntityRoleId },
                         principalSchema: "Security",
                         principalTable: "UserRoles",
-                        principalColumn: "Id");
+                        principalColumns: new[] { "UserId", "RoleId" });
                 });
 
             migrationBuilder.CreateIndex(
@@ -615,10 +617,10 @@ namespace Architecture.Infrastructure.Migrations
                 column: "GroupId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UserRoleGroups_UserRoleEntityId",
+                name: "IX_UserRoleGroups_UserRoleEntityUserId_UserRoleEntityRoleId",
                 schema: "Security",
                 table: "UserRoleGroups",
-                column: "UserRoleEntityId");
+                columns: new[] { "UserRoleEntityUserId", "UserRoleEntityRoleId" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_UserRolePrivileges_PrivilegeId",
@@ -627,10 +629,10 @@ namespace Architecture.Infrastructure.Migrations
                 column: "PrivilegeId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UserRolePrivileges_UserRoleEntityId",
+                name: "IX_UserRolePrivileges_UserRoleEntityUserId_UserRoleEntityRoleId",
                 schema: "Security",
                 table: "UserRolePrivileges",
-                column: "UserRoleEntityId");
+                columns: new[] { "UserRoleEntityUserId", "UserRoleEntityRoleId" });
 
             migrationBuilder.CreateIndex(
                 name: "IX_UserRolePrivileges_UserRolePrivilegeEntityId",
@@ -643,12 +645,6 @@ namespace Architecture.Infrastructure.Migrations
                 schema: "Security",
                 table: "UserRoles",
                 column: "RoleId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_UserRoles_UserId",
-                schema: "Security",
-                table: "UserRoles",
-                column: "UserId");
 
             migrationBuilder.CreateIndex(
                 name: "EmailIndex",

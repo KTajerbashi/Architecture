@@ -22,12 +22,16 @@ public class RoleEntity : IdentityRole<int>
 
     public RoleEntity() { }
 
-    public static RoleEntity Create(string title, string desc)
+    public static RoleEntity Create(string name, string description)
     {
-        return new()
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException("Role name is required.", nameof(name));
+        return new RoleEntity
         {
-            Title = title,
-            Description = desc
+            Name = name,              // <-- required by Identity
+            NormalizedName = name.ToUpperInvariant(), // optional, Identity normalizes on Create
+            Description = description,
+            Title = name.ToUpperInvariant(),
         };
     }
 }

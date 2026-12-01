@@ -323,7 +323,10 @@ namespace Architecture.Infrastructure.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("UserRoleEntityId")
+                    b.Property<int?>("UserRoleEntityRoleId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserRoleEntityUserId")
                         .HasColumnType("int");
 
                     b.Property<int>("UserRoleId")
@@ -333,7 +336,7 @@ namespace Architecture.Infrastructure.Migrations
 
                     b.HasIndex("GroupId");
 
-                    b.HasIndex("UserRoleEntityId");
+                    b.HasIndex("UserRoleEntityUserId", "UserRoleEntityRoleId");
 
                     b.ToTable("UserRoleGroups", "Security");
                 });
@@ -373,7 +376,10 @@ namespace Architecture.Infrastructure.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("UserRoleEntityId")
+                    b.Property<int?>("UserRoleEntityRoleId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("UserRoleEntityUserId")
                         .HasColumnType("int");
 
                     b.Property<int>("UserRoleId")
@@ -386,9 +392,9 @@ namespace Architecture.Infrastructure.Migrations
 
                     b.HasIndex("PrivilegeId");
 
-                    b.HasIndex("UserRoleEntityId");
-
                     b.HasIndex("UserRolePrivilegeEntityId");
+
+                    b.HasIndex("UserRoleEntityUserId", "UserRoleEntityRoleId");
 
                     b.ToTable("UserRolePrivileges", "Security");
                 });
@@ -436,7 +442,6 @@ namespace Architecture.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Path")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int?>("PrivilegeId")
@@ -814,11 +819,11 @@ namespace Architecture.Infrastructure.Migrations
 
             modelBuilder.Entity("Architecture.Infrastructure.Identity.Entities.UserRoleEntity", b =>
                 {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
+                    b.Property<int>("UserId")
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    b.Property<int>("RoleId")
+                        .HasColumnType("int");
 
                     b.Property<int>("CreatedByUserRoleId")
                         .HasColumnType("int");
@@ -829,6 +834,12 @@ namespace Architecture.Infrastructure.Migrations
                     b.Property<Guid>("EntityId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
@@ -838,23 +849,15 @@ namespace Architecture.Infrastructure.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<int>("RoleId")
-                        .HasColumnType("int");
-
                     b.Property<int?>("UpdatedByUserRoleId")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
+                    b.HasKey("UserId", "RoleId");
 
                     b.HasIndex("RoleId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("UserRoles", "Security");
                 });
@@ -946,7 +949,7 @@ namespace Architecture.Infrastructure.Migrations
 
                     b.HasOne("Architecture.Infrastructure.Identity.Entities.UserRoleEntity", null)
                         .WithMany("UserRoleGroups")
-                        .HasForeignKey("UserRoleEntityId");
+                        .HasForeignKey("UserRoleEntityUserId", "UserRoleEntityRoleId");
 
                     b.Navigation("Group");
                 });
@@ -959,13 +962,13 @@ namespace Architecture.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Architecture.Infrastructure.Identity.Entities.UserRoleEntity", null)
-                        .WithMany("UserRolePrivileges")
-                        .HasForeignKey("UserRoleEntityId");
-
                     b.HasOne("Architecture.Domain.Aggregates.Security.UserRolePrivilegeEntity", null)
                         .WithMany("UserRolePrivileges")
                         .HasForeignKey("UserRolePrivilegeEntityId");
+
+                    b.HasOne("Architecture.Infrastructure.Identity.Entities.UserRoleEntity", null)
+                        .WithMany("UserRolePrivileges")
+                        .HasForeignKey("UserRoleEntityUserId", "UserRoleEntityRoleId");
 
                     b.Navigation("Privilege");
                 });

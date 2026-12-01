@@ -1,3 +1,4 @@
+
 using Architecture.Domain.Aggregates.Security;
 using Architecture.SharedKernel.Enums;
 
@@ -15,31 +16,32 @@ public class MenuEntity : AggregateRoot<int>
     private MenuEntity(
         Title title,
         string titleEn,
-        string icon,
-        string path,
+        string? icon,
+        string? path,
         int orderNo,
-        MenuLevelEnum menuType)
+        MenuLevelEnum menuType,
+        byte level)
     {
         SetTitle(title);
         SetTitleEn(titleEn);
         SetIcon(icon);
-        SetMenuType(menuType);
         SetPath(path);
 
         OrderNo = orderNo;
-        Level = 0;
+        MenuType = menuType;
+        Level = level;
         Active = true;
     }
 
     #region Properties
 
-    public Title Title { get; private set; }
+    public Title Title { get; private set; } = null!;
 
-    public string TitleEn { get; private set; }
+    public string TitleEn { get; private set; } = string.Empty;
 
-    public string Icon { get; private set; }
+    public string? Icon { get; private set; }
 
-    public string Path { get; private set; }
+    public string? Path { get; private set; }
 
     public byte Level { get; private set; }
 
@@ -51,14 +53,14 @@ public class MenuEntity : AggregateRoot<int>
 
     #endregion
 
-    #region Parent
+    #region Parent / Children
 
     public int? ParentId { get; private set; }
 
-    public virtual MenuEntity Parent { get; private set; }
+    public virtual MenuEntity? Parent { get; private set; }
 
-    public virtual IReadOnlyCollection<MenuEntity> Children
-        => _children.AsReadOnly();
+    public virtual IReadOnlyCollection<MenuEntity> Children =>
+        _children.AsReadOnly();
 
     #endregion
 
@@ -66,7 +68,7 @@ public class MenuEntity : AggregateRoot<int>
 
     public int? PrivilegeId { get; private set; }
 
-    public virtual PrivilegeEntity Privilege { get; private set; }
+    public virtual PrivilegeEntity? Privilege { get; private set; }
 
     #endregion
 
@@ -76,7 +78,18 @@ public class MenuEntity : AggregateRoot<int>
     {
         ArgumentNullException.ThrowIfNull(parameter);
 
-        Validate(parameter);
+        if (parameter.ParentId.HasValue)
+            throw new DomainStateException(
+                "A root menu cannot have a parent.");
+
+        Validate(
+            parameter.Title,
+            parameter.TitleEn,
+            parameter.Path,
+            parameter.OrderNo,
+            parameter.MenuType,
+            level: 1
+            );
 
         return new MenuEntity(
             title: parameter.Title,
@@ -84,18 +97,33 @@ public class MenuEntity : AggregateRoot<int>
             icon: parameter.Icon,
             path: parameter.Path,
             orderNo: parameter.OrderNo,
-            menuType: parameter.MenuType
-            );
+            menuType: parameter.MenuType,
+            level: 1);
     }
 
     #endregion
 
-    #region Child
+    #region Child Management
 
     public MenuEntity AddChild(MenuParameter.Create parameter)
     {
         ArgumentNullException.ThrowIfNull(parameter);
-        Validate(parameter.Title, parameter.TitleEn, parameter.Path, parameter.MenuType);
+
+        if (parameter.ParentId.HasValue)
+            throw new DomainStateException(
+                "ParentId must not be provided when adding a child.");
+
+        var childLevel = (byte)(Level + 1);
+
+        Validate(
+            parameter.Title,
+            parameter.TitleEn,
+            parameter.Path,
+            parameter.OrderNo,
+            parameter.MenuType,
+            childLevel);
+
+        EnsureOrderIsUnique(parameter.OrderNo);
 
         var child = new MenuEntity(
             title: parameter.Title,
@@ -103,8 +131,11 @@ public class MenuEntity : AggregateRoot<int>
             icon: parameter.Icon,
             path: parameter.Path,
             orderNo: parameter.OrderNo,
-            menuType: parameter.MenuType
-            );
+            menuType: parameter.MenuType,
+            level: childLevel);
+
+        child.Parent = this;
+        child.ParentId = Id > 0 ? Id : null;
 
         _children.Add(child);
 
@@ -115,11 +146,25 @@ public class MenuEntity : AggregateRoot<int>
     {
         ArgumentNullException.ThrowIfNull(child);
 
-        if (!_children.Remove(child))
+        if (!_children.Contains(child))
             return;
 
-        child.ParentId = null;
+        // Only Aggregate and Link can be root menus.
+        Validate(
+            child.Title,
+            child.TitleEn,
+            child.Path,
+            child.OrderNo,
+            child.MenuType,
+            level: 1
+            );
+
+        _children.Remove(child);
+
         child.Parent = null;
+        child.ParentId = null;
+
+        child.UpdateLevels(1);
     }
 
     #endregion
@@ -130,45 +175,102 @@ public class MenuEntity : AggregateRoot<int>
     {
         ArgumentNullException.ThrowIfNull(parameter);
 
+        // Parent changes are handled separately through ChangeParent.
+        var newLevel = Parent is null
+            ? (byte)1
+            : (byte)(Parent.Level + 1);
+
         Validate(
             parameter.Title,
             parameter.TitleEn,
             parameter.Path,
-            parameter.MenuType);
+            parameter.OrderNo,
+            parameter.MenuType,
+            newLevel
+            );
+
+        ValidateChildren(
+            parameter.MenuType,
+            newLevel);
+
+        if (Parent is not null)
+        {
+            EnsureOrderIsUnique(parameter.OrderNo, this);
+        }
 
         SetTitle(parameter.Title);
         SetTitleEn(parameter.TitleEn);
         SetIcon(parameter.Icon);
-        SetMenuType(parameter.MenuType);
         SetPath(parameter.Path);
 
+        MenuType = parameter.MenuType;
         OrderNo = parameter.OrderNo;
 
-        ChangeParent(parameter.ParentId);
+        UpdateLevels(newLevel);
     }
 
     #endregion
 
     #region Parent Management
 
-    public void ChangeParent(int? parentId)
+    public void ChangeParent(MenuEntity? newParent)
     {
-        if (parentId == Id)
-            throw new DomainStateException("A menu cannot be its own parent.");
-
-        if (ParentId == parentId)
+        if (ReferenceEquals(Parent, newParent))
             return;
 
-        ParentId = parentId;
+        // Prevent circular references.
+        var current = newParent;
+
+        while (current is not null)
+        {
+            if (ReferenceEquals(current, this))
+                throw new DomainStateException(
+                    "A menu cannot be its own ancestor.");
+
+            current = current.Parent;
+        }
+
+        var newLevel = newParent is null
+            ? (byte)1
+            : (byte)(newParent.Level + 1);
+
+        if (newParent is not null)
+        {
+            newParent.EnsureOrderIsUnique(OrderNo, this);
+        }
+
+        // Validate this menu and all its descendants
+        // before changing the relationship.
+        ValidateSubtree(
+            this,
+            newLevel,
+            newParent?.MenuType);
+
+        Parent?._children.Remove(this);
+
+        Parent = newParent;
+        ParentId = newParent is { Id: > 0 }
+            ? newParent.Id
+            : null;
+
+        newParent?._children.Add(this);
+
+        UpdateLevels(newLevel);
     }
 
     #endregion
 
     #region State
 
-    public void Activate() => Active = true;
+    public void Activate()
+    {
+        Active = true;
+    }
 
-    public void Deactivate() => Active = false;
+    public void Deactivate()
+    {
+        Active = false;
+    }
 
     #endregion
 
@@ -176,48 +278,138 @@ public class MenuEntity : AggregateRoot<int>
 
     public void ChangeOrder(int orderNo)
     {
-        if (orderNo <= 0)
-            throw new DomainStateException("Order number must be greater than zero.");
+        ValidateOrder(orderNo);
+
+        if (Parent is not null)
+            EnsureOrderIsUnique(orderNo, this);
 
         OrderNo = orderNo;
     }
 
+    private void EnsureOrderIsUnique(
+        int orderNo,
+        MenuEntity? except = null)
+    {
+        if (_children.Any(x =>
+                !ReferenceEquals(x, except) &&
+                x.OrderNo == orderNo))
+        {
+            throw new DomainStateException(
+                "Another menu already has this order number.");
+        }
+    }
+
+    private static void ValidateOrder(int orderNo)
+    {
+        if (orderNo <= 0)
+            throw new DomainStateException(
+                "Order number must be greater than zero.");
+    }
+
     #endregion
 
-    #region Private Methods
-
-    private static void Validate(MenuParameter.Create parameter)
-    {
-        Validate(
-            parameter.Title,
-            parameter.TitleEn,
-            parameter.Path,
-            parameter.MenuType);
-    }
+    #region Validation
 
     private static void Validate(
         Title title,
         string titleEn,
-        string path,
-        MenuLevelEnum menuType)
+        string? path,
+        int orderNo,
+        MenuLevelEnum menuType,
+        byte level
+        )
     {
         if (title is null)
-            throw new DomainStateException("Menu title is required.");
+            throw new DomainStateException(
+                "Menu title is required.");
 
         if (string.IsNullOrWhiteSpace(titleEn))
-            throw new DomainStateException("Menu English title is required.");
+            throw new DomainStateException(
+                "Menu English title is required.");
 
-        if (menuType == MenuLevelEnum.Link && string.IsNullOrWhiteSpace(path))
-            throw new DomainStateException("Path is required for Link menu.");
+        ValidateOrder(orderNo);
 
-        if (menuType != MenuLevelEnum.Link && !string.IsNullOrWhiteSpace(path))
-            throw new DomainStateException("Parent/Sub menu cannot have a path.");
+        if (!Enum.IsDefined(typeof(MenuLevelEnum), menuType))
+            throw new DomainStateException(
+                "Invalid menu type.");
+
+        if (level is < 1 or > 3)
+            throw new DomainStateException(
+                "Menu hierarchy cannot exceed three levels.");
+
+        // Path rules
+        if (menuType == MenuLevelEnum.Link)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+                throw new DomainStateException(
+                    "Path is required for Link menus.");
+        }
+        else if (!string.IsNullOrWhiteSpace(path))
+        {
+            throw new DomainStateException(
+                "Aggregate and Sub menus cannot have a path.");
+        }
     }
+
+    private void ValidateChildren(
+        MenuLevelEnum newType,
+        byte newLevel)
+    {
+        foreach (var child in _children)
+        {
+            ValidateSubtree(
+                child,
+                (byte)(newLevel + 1),
+                newType);
+        }
+    }
+
+    private static void ValidateSubtree(
+        MenuEntity menu,
+        byte level,
+        MenuLevelEnum? parentType)
+    {
+        Validate(
+            menu.Title,
+            menu.TitleEn,
+            menu.Path,
+            menu.OrderNo,
+            menu.MenuType,
+            level);
+
+        foreach (var child in menu._children)
+        {
+            ValidateSubtree(
+                child,
+                (byte)(level + 1),
+                menu.MenuType);
+        }
+    }
+
+    #endregion
+
+    #region Level Management
+
+    private void UpdateLevels(byte level)
+    {
+        Level = level;
+
+        foreach (var child in _children)
+        {
+            child.UpdateLevels((byte)(level + 1));
+            child.ParentId = Id > 0 ? Id : null;
+        }
+    }
+
+    #endregion
+
+    #region Private Setters
 
     private void SetTitle(Title title)
     {
         if (title is null)
-            throw new DomainStateException("Menu title is required.");
+            throw new DomainStateException(
+                "Menu title is required.");
 
         Title = title;
     }
@@ -225,28 +417,24 @@ public class MenuEntity : AggregateRoot<int>
     private void SetTitleEn(string titleEn)
     {
         if (string.IsNullOrWhiteSpace(titleEn))
-            throw new DomainStateException("Menu English title is required.");
+            throw new DomainStateException(
+                "Menu English title is required.");
 
         TitleEn = titleEn.Trim();
     }
 
-    private void SetIcon(string icon)
+    private void SetIcon(string? icon)
     {
         Icon = string.IsNullOrWhiteSpace(icon)
             ? null
             : icon.Trim();
     }
 
-    private void SetPath(string path)
+    private void SetPath(string? path)
     {
         Path = string.IsNullOrWhiteSpace(path)
             ? null
             : path.Trim();
-    }
-
-    private void SetMenuType(MenuLevelEnum menuType)
-    {
-        MenuType = menuType;
     }
 
     #endregion

@@ -1,6 +1,5 @@
 using Architecture.Application;
 using Architecture.Infrastructure;
-using Architecture.Infrastructure.Identity.Entities;
 using Architecture.Infrastructure.Persistence.Extensions;
 using Architecture.ServiceDefaults;
 using Architecture.SharedKernel.Extensions;

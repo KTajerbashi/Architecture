@@ -6,21 +6,23 @@ using Microsoft.Extensions.Options;
 
 namespace Architecture.Infrastructure.Persistence.Interceptors;
 
-public sealed class AuditSaveChangesInterceptor
-    (IUser user, IOptions<SystemAuditOptions> options)
+public sealed class AuditSaveChangesInterceptor(IUser user, IOptions<SystemAuditOptions> options)
     : SaveChangesInterceptor
 {
     private readonly IUser _user = user;
     private readonly SystemAuditOptions _options = options.Value;
 
-    public override InterceptionResult<int> SavingChanges(DbContextEventData eventData,InterceptionResult<int> result)
+    public override InterceptionResult<int> SavingChanges(DbContextEventData eventData, InterceptionResult<int> result)
     {
         ApplyAudit(eventData.Context);
 
         return base.SavingChanges(eventData, result);
     }
 
-    public override ValueTask<InterceptionResult<int>> SavingChangesAsync(DbContextEventData eventData,InterceptionResult<int> result,CancellationToken cancellationToken = default)
+    public override ValueTask<InterceptionResult<int>> SavingChangesAsync(
+        DbContextEventData eventData,
+        InterceptionResult<int> result,
+        CancellationToken cancellationToken = default)
     {
         ApplyAudit(eventData.Context);
 
@@ -39,16 +41,15 @@ public sealed class AuditSaveChangesInterceptor
             .Where(x =>
                 x.State is
                         EntityState.Added
-                    or  EntityState.Modified
-                    or  EntityState.Deleted
+                    or EntityState.Modified
+                    or EntityState.Deleted
                     )
             .Where(IsAuditable)
             .ToList();
 
         if (entries.Count == 0) return;
 
-        var userRoleId = _user.UserRoleId
-            ?? _options.SystemUserRoleId;
+        var userRoleId = _user.UserRoleId ?? _options.SystemUserRoleId;
 
         if (_user.UserId.HasValue)
         {
@@ -60,7 +61,7 @@ public sealed class AuditSaveChangesInterceptor
             userRoleId = _options.SystemUserRoleId;
         }
 
-        if (userRoleId == Guid.Empty)
+        if (userRoleId == 0)
         {
             throw new InvalidOperationException(
                 "A valid UserRoleId is required for audit operations.");
@@ -107,7 +108,7 @@ public sealed class AuditSaveChangesInterceptor
 
     private static void SetCreatedAudit(
         EntityEntry entry,
-        Guid userRoleId,
+        int userRoleId,
         DateTime now)
     {
         entry.Property(
@@ -129,7 +130,7 @@ public sealed class AuditSaveChangesInterceptor
 
     private static void SetUpdatedAudit(
         EntityEntry entry,
-        Guid userRoleId,
+        int userRoleId,
         DateTime now)
     {
         entry.Property(
@@ -151,7 +152,7 @@ public sealed class AuditSaveChangesInterceptor
 
     private static void SetSoftDelete(
         EntityEntry entry,
-        Guid userRoleId,
+        int userRoleId,
         DateTime now)
     {
         entry.State = EntityState.Modified;

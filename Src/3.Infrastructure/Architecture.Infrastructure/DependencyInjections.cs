@@ -25,8 +25,8 @@ public static class DependencyInjection
         });
 
         services.AddOptions<SystemAuditOptions>()
-            .Bind(configuration.GetSection("Audit"))
-            .Validate(o => o.SystemUserRoleId != Guid.Empty, "SystemUserRoleId must be configured.")
+            .Bind(configuration.GetSection("AuditOptions"))
+            .Validate(o => o.SystemUserRoleId != 0, "SystemUserRoleId must be configured.")
             .ValidateOnStart();
 
         Console.WriteLine(typeof(UserEntity).BaseType);

@@ -18,13 +18,13 @@ public sealed class UserContext(
 
     // User Identity
 
-    public Guid? UserId =>
+    public int? UserId =>
         GetGuidClaim(ClaimTypes.NameIdentifier);
 
-    public Guid? UserRoleId =>
+    public int? UserRoleId =>
         GetGuidClaim(UserClaimTypes.UserRoleId);
 
-    public Guid? RoleId =>
+    public int? RoleId =>
         GetGuidClaim(UserClaimTypes.RoleId);
 
     // Role Information
@@ -75,11 +75,11 @@ public sealed class UserContext(
         return Principal?.FindFirst(claimType)?.Value;
     }
 
-    private Guid? GetGuidClaim(string claimType)
+    private int? GetGuidClaim(string claimType)
     {
         var value = GetClaim(claimType);
 
-        return Guid.TryParse(value, out var id)
+        return int.TryParse(value, out var id)
             ? id
             : null;
     }

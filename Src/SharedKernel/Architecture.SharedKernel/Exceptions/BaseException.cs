@@ -21,7 +21,7 @@ public abstract class BaseException : Exception
     /// لیست پارامتر‌های خطا
     /// در صورتی که پارامتری وجود داشته باشد message را به صورت الگو ارسال کرده و مقادیر پارامتر‌ها در محل مخصوص در الگو قرار می‌گیرند.
     /// </summary>
-    public string[] Parameters { get; set; }
+    public string[] Parameters { get; set; } = [];
     public override string ToString()
     {
         if (Parameters?.Length < 1)

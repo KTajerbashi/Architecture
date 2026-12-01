@@ -8,7 +8,7 @@ public class UserRoleConfiguration : IEntityTypeConfiguration<UserRoleEntity>
     {
         builder.HasKey(x => x.Id);
         builder.Property(ur => ur.IsActive).IsRequired();
-
+        builder.HasKey(ur => new { ur.UserId, ur.RoleId });
         builder.HasOne(x => x.User)
             .WithMany(u => u.UserRoles)
             .HasForeignKey(x => x.UserId)

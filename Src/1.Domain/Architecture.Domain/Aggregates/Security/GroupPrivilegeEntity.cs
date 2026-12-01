@@ -8,7 +8,7 @@ public class GroupPrivilegeEntity : Entity<int>
     // Relationships
     [ForeignKey(nameof(Group))]
     public int GroupId { get; private set; }
-    public virtual GroupEntity Group { get; private set; }
+    public virtual GroupEntity Group { get; private set; } 
 
     [ForeignKey(nameof(Privilege))]
     public int PrivilegeId { get; private set; }

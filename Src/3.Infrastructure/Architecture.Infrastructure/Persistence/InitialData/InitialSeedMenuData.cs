@@ -14,7 +14,7 @@ public static class InitialSeedMenuData
             title: "تعاریف پایه",
             titleEn: "BaseInfo",
             icon: "base",
-            path: string.Empty,
+            path: null,
             menuType: MenuLevelEnum.Sub);
 
         aggregate.AddChild(CreateChildParameter(
@@ -326,7 +326,7 @@ public static class InitialSeedMenuData
         string title,
         string titleEn,
         string icon,
-        string path,
+        string? path,
         MenuLevelEnum menuType)
     {
         return MenuEntity.Create(
