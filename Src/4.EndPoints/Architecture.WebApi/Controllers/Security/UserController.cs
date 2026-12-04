@@ -1,13 +1,7 @@
 namespace Architecture.WebApi.Controllers.Security;
 
+[Privilege("Security", "User", "کاربران")]
 public class UserController : AuthController
 {
-    [HttpGet]
-    public async Task<IActionResult> Index()
-    {
-        await Task.CompletedTask;
-        return Ok();
-    }
-
 
 }

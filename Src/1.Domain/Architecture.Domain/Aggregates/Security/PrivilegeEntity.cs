@@ -31,11 +31,7 @@ public class PrivilegeEntity : AggregateRoot<int>
     private readonly List<UserRolePrivilegeEntity> _userRolePrivileges = new();
     public IReadOnlyCollection<UserRolePrivilegeEntity> UserRolePrivileges => _userRolePrivileges.AsReadOnly();
 
-    public static PrivilegeEntity Create(
-        string command,
-        string title,
-        PrivilegeEnum type,
-        int order = 0)
+    public static PrivilegeEntity Create(string command, string title, PrivilegeEnum type, int order = 0)
     {
         // Validate business rules
         if (string.IsNullOrWhiteSpace(command))

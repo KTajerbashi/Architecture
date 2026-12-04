@@ -4,6 +4,7 @@
 
 namespace Architecture.WebApi.Controllers.Identity;
 
+[Privilege("Identity", "Authentication", "احرازهویت")]
 public class AuthenticationController : BaseController
 {
 

@@ -1,25 +1,14 @@
 //using Microsoft.AspNetCore.Authorization;
 //using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc;
-
 namespace Architecture.WebApi.Controllers.Identity;
 
-//[Authorize(Roles = "Admin")]
+[Privilege("Identity", "Authorization", "احراز دسترسی")]
 public class AuthorizationController : AuthController
 {
 
 
-    [HttpGet]
-    public async Task<IActionResult> Index()
-    {
-        await Task.CompletedTask;
-        return Ok();
-    }
-
     //    private readonly IAuthorizationManagementService _authzService;
-
-    //    public AuthorizationController(IAuthorizationManagementService authzService)
-    //        => _authzService = authzService;
+    //    public AuthorizationController(IAuthorizationManagementService authzService) => _authzService = authzService;
 
     //    // ---------- نقش‌ها (Roles) ----------
 

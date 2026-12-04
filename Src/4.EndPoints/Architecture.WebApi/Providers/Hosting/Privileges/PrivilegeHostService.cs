@@ -1,6 +1,3 @@
-using Microsoft.Extensions.Hosting;
-using Microsoft.Extensions.Logging;
-
 namespace Architecture.WebApi.Providers.Hosting.Privileges;
 
 public class PrivilegeHostService : IHostedService
