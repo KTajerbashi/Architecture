@@ -4,7 +4,9 @@
     <File Path="ci.yml" />
   </Folder>
   <Folder Name="/Documents/">
-    <File Path="Architecture.md" />
+    <File Path="Documents/01_PROJECT_INSTRUCTIONS.md" />
+    <File Path="Documents/02_SOURCE_CONTEXT_KNOWLEDGE.md" />
+    <File Path="Documents/Architecture.md" />
   </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
@@ -14,6 +16,7 @@
     <File Path="Directory.Packages.props" />
     <File Path="global.json" />
     <File Path="LICENSE" />
+    <File Path="README.md" />
   </Folder>
   <Folder Name="/Src/" />
   <Folder Name="/Src/1.Domain/">

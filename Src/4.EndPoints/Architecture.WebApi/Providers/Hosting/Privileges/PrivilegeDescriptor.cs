@@ -1,5 +1,3 @@
-using Architecture.SharedKernel.Enums;
-
 namespace Architecture.WebApi.Providers.Hosting.Privileges;
 
 public sealed record PrivilegeDescriptor(
