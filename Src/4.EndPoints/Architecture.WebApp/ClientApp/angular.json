@@ -11,11 +11,10 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
-          "style": "scss",
+          "style": "css",
           "skipTests": true,
           "addTypeToClassName": true,
-          "standalone": true,
-          "type": "component"
+          "standalone": true
         },
         "@schematics/angular:class": {
           "skipTests": true
@@ -51,12 +50,15 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
             "outputPath": {
               "base": "../Architecture.WebApp/wwwroot/ng",
               "browser": ""
             },
             "tsConfig": "tsconfig.app.json",
-            "inlineStyleLanguage": "scss",
+            "inlineStyleLanguage": "css",
             "assets": [
               {
                 "glob": "**/*",
@@ -64,8 +66,7 @@
               }
             ],
             "styles": [
-              "@angular/material/prebuilt-themes/azure-blue.css",
-              "src/styles.scss"
+              "src/styles.css"
             ]
           },
           "configurations": {
