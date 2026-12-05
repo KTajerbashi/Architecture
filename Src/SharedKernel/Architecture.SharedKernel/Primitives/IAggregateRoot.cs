@@ -1,10 +1,11 @@
 using Architecture.SharedKernel.Guards;
+using Architecture.SharedKernel.MediatR;
 
 namespace Architecture.SharedKernel.Primitives;
 
 public interface IAggregateRoot
 {
-    IReadOnlyCollection<IDomainEvent> DomainEvents { get; }
+    IReadOnlyCollection<IEventDomain> DomainEvents { get; }
 
     void ClearDomainEvents();
 }
@@ -12,7 +13,7 @@ public interface IAggregateRoot
 public abstract class AggregateRoot<TId> : Entity<TId>, IAggregateRoot
     where TId : notnull
 {
-    private readonly List<IDomainEvent> _domainEvents = [];
+    private readonly List<IEventDomain> _domainEvents = [];
 
     protected AggregateRoot(TId id) : base(id)
     {
@@ -23,11 +24,11 @@ public abstract class AggregateRoot<TId> : Entity<TId>, IAggregateRoot
     {
     }
 
-    public IReadOnlyCollection<IDomainEvent> DomainEvents => _domainEvents.AsReadOnly();
+    public IReadOnlyCollection<IEventDomain> DomainEvents => _domainEvents.AsReadOnly();
 
     public void ClearDomainEvents() => _domainEvents.Clear();
 
-    protected void RaiseDomainEvent(IDomainEvent domainEvent)
+    protected void RaiseDomainEvent(IEventDomain domainEvent)
     {
         Guard.NotNull(domainEvent);
         _domainEvents.Add(domainEvent);
