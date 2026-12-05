@@ -1,6 +1,6 @@
-using Architecture.Application.Patterns.Repository;
 using Architecture.Infrastructure.Persistence;
 using Architecture.SharedKernel.Primitives;
+using Architecture.SharedKernel.Repository;
 
 namespace Architecture.Infrastructure.Patterns.Repository;
 

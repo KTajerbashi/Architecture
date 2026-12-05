@@ -1,5 +1,5 @@
-using Architecture.Application.Patterns.UnitOfWork;
 using Architecture.Infrastructure.Persistence;
+using Architecture.SharedKernel.UnitOfWork;
 using Microsoft.EntityFrameworkCore.Storage;
 
 namespace Architecture.Infrastructure.Patterns.UnitOfWork;
