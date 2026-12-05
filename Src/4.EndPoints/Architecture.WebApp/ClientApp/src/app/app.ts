@@ -11,7 +11,7 @@ import { RouterModule } from '@angular/router';
   styleUrl: './app.css',
 })
 export class AppComponent implements OnInit {
-  title = 'Angular Ecommerce Dashboard | TailAdmin';
+  title = 'Angular Ecommerce Dashboard | Tajer';
 
   ngOnInit(): void {
     const savedDir = localStorage.getItem('dir');

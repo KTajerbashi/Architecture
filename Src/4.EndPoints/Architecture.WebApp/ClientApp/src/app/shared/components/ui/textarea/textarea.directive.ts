@@ -2,7 +2,7 @@ import { booleanAttribute, Directive, Input } from '@angular/core';
 import { BrnTextarea } from '@spartan-ng/brain/textarea';
 
 /**
- * Textarea built on spartan-ng `BrnTextarea`. Keeps the existing TailAdmin Angular look.
+ * Textarea built on spartan-ng `BrnTextarea`. Keeps the existing Tajer Angular look.
  */
 @Directive({
   selector: 'textarea[app-textarea]',

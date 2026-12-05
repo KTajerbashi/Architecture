@@ -32,7 +32,7 @@ import { InputDirective } from '../../../ui/input/input.directive';
         </div>
         <input app-input unstyled
           type="text"
-          placeholder="www.tailadmin.com"
+          placeholder="www.Tajer.com"
           class="h-full flex-1 rounded-none border-0 bg-transparent py-2.5 ps-3.5 pe-4 text-sm font-normal text-gray-800 shadow-none outline-hidden placeholder:text-gray-400 focus:outline-hidden focus:ring-0 dark:bg-transparent dark:text-white/90 dark:placeholder:text-gray-500"
         />
       </div>

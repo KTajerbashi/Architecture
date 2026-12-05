@@ -53,7 +53,7 @@ import { Error404Props } from './types';
       <p
         class="absolute start-1/2 bottom-6 -translate-x-1/2 text-center text-sm text-gray-500 rtl:translate-x-1/2 dark:text-gray-400"
       >
-        &copy; {{ currentYear }} - TailAdmin
+        &copy; {{ currentYear }} - Tajer
       </p>
     </div>
   `,

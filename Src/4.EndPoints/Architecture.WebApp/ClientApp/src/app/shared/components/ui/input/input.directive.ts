@@ -2,7 +2,7 @@ import { booleanAttribute, Directive, Input } from '@angular/core';
 import { BrnInput } from '@spartan-ng/brain/input';
 
 /**
- * Input built on spartan-ng `BrnInput`. Keeps the existing TailAdmin Angular look
+ * Input built on spartan-ng `BrnInput`. Keeps the existing Tajer Angular look
  * (default / error / success / disabled states).
  */
 @Directive({

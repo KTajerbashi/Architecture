@@ -3,9 +3,8 @@
 namespace Architecture.WebApi.Controllers.Identity;
 
 [Privilege("Identity", "Authorization", "احراز دسترسی")]
-public class AuthorizationController : AuthController
+public class AuthorizationController(IMediator mediator) : AuthController(mediator)
 {
-
 
     //    private readonly IAuthorizationManagementService _authzService;
     //    public AuthorizationController(IAuthorizationManagementService authzService) => _authzService = authzService;
@@ -109,4 +108,5 @@ public class AuthorizationController : AuthController
     //    [Authorize]
     //    public async Task<IActionResult> CheckPermission([FromQuery] string permission, CancellationToken ct)
     //        => Ok(new { Allowed = await _authzService.HasPermissionAsync(User.GetUserId(), permission, ct) });
+
 }

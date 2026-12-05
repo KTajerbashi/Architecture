@@ -28,7 +28,7 @@ import { InputDirective } from '../../../ui/input/input.directive';
         <input app-input unstyled
           type="text"
           [(ngModel)]="value"
-          placeholder="www.tailadmin.com"
+          placeholder="www.Tajer.com"
           class="h-full flex-1 rounded-none border-0 bg-transparent py-2.5 ps-4 pe-2 text-sm font-normal text-gray-800 shadow-none outline-hidden placeholder:text-gray-400 focus:outline-hidden focus:ring-0 dark:bg-transparent dark:text-white/90 dark:placeholder:text-gray-500"
         />
         <div
@@ -79,7 +79,7 @@ import { InputDirective } from '../../../ui/input/input.directive';
   `,
 })
 export class CopyInputComponent implements OnDestroy {
-  value = 'www.tailadmin.com';
+  value = 'www.Tajer.com';
   copied = signal(false);
   private copiedTimer?: ReturnType<typeof setTimeout>;
 

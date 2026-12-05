@@ -22,7 +22,7 @@ import { InputDirective } from '../../../ui/input/input.directive';
       </label>
       <input app-input unstyled
         type="email"
-        value="info@tailadmin.com"
+        value="info@Tajer.com"
         disabled
         class="h-11 w-full min-w-0 rounded-[10px] border border-gray-200 bg-gray-100/50 py-2.5 ps-4 pe-4 text-sm font-normal text-gray-400 shadow-none outline-hidden cursor-not-allowed dark:border-gray-800 dark:bg-gray-800/50 dark:text-gray-500"
       />

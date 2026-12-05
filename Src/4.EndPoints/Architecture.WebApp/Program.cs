@@ -23,7 +23,7 @@ public class Program
 
         builder.AddWebApi(assemblies);
 
-        builder.Services.AddApplication();
+        builder.Services.AddApplication(assemblies);
 
         builder.Services.AddInfrastructure(configuration);
 

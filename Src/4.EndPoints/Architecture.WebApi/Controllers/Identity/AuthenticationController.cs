@@ -5,9 +5,8 @@
 namespace Architecture.WebApi.Controllers.Identity;
 
 [Privilege("Identity", "Authentication", "احرازهویت")]
-public class AuthenticationController : BaseController
+public class AuthenticationController(IMediator mediator) : BaseController(mediator)
 {
-
     [HttpGet]
     public async Task<IActionResult> Index()
     {

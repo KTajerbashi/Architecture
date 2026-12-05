@@ -1,7 +1,7 @@
-using Architecture.Application.Patterns.UnitOfWork;
 using Architecture.Application.UseCases.Security.Privilege.Abstractions;
 using Architecture.Domain.Aggregates.Security;
 using Architecture.SharedKernel.ScrutorDI;
+using Architecture.SharedKernel.UnitOfWork;
 
 namespace Architecture.WebApi.Providers.Hosting.Privileges;
 
