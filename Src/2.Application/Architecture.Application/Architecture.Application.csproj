@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -9,7 +9,14 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="UseCases\Security\Privilege\Handlers\" />
+    <Folder Include="UseCases\Security\Privilege\Handlers\Commands\" />
+    <Folder Include="UseCases\Security\Privilege\Handlers\Events\" />
+    <Folder Include="UseCases\Security\Privilege\Handlers\Queries\" />
+    <Folder Include="UseCases\Security\Privilege\Models\DTOs\" />
+    <Folder Include="UseCases\Security\Privilege\Models\Parameters\" />
+    <Folder Include="UseCases\Security\Privilege\Models\Views\" />
+    <Folder Include="UseCases\Security\Privilege\Services\" />
+    <Folder Include="UseCases\Security\User\Services\" />
   </ItemGroup>
 
 </Project>
