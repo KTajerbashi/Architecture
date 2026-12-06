@@ -3,9 +3,11 @@ using Architecture.Infrastructure;
 using Architecture.Infrastructure.Persistence.Extensions;
 using Architecture.ServiceDefaults;
 using Architecture.SharedKernel.Extensions;
+using Architecture.SharedKernel.SerilogLogger;
 using Architecture.WebApi;
 using Architecture.WebApp.Components;
 using Microsoft.AspNetCore.Components;
+using Serilog;
 
 namespace Architecture.WebApp;
 
@@ -37,8 +39,12 @@ public class Program
             return new HttpClient { BaseAddress = new Uri(nav.BaseUri) };
         });
 
+        builder.Host.AddSerilogProvider(configuration, "Serilog");
 
         var app = builder.Build();
+
+        app.UseSerilogRequestLogging();
+
 
         if (!app.Environment.IsDevelopment())
         {
